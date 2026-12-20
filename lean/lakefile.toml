@@ -1,0 +1,6 @@
+name = "LeanHints"
+version = "0.1.0"
+defaultTargets = ["LeanHints"]
+
+[[lean_lib]]
+name = "LeanHints"

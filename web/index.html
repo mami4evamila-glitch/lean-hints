@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Підказки до доведень у Lean 4</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1d2430; --muted:#5d6778; --line:#dde1e7;
+          --accent:#2f5bd3; --ok:#1f8a4c; --warn:#b26a00; --bad:#c0392b; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:16px 24px; background:var(--card); border-bottom:1px solid var(--line);
+           display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:18px; margin:0 auto 0 0; }
+  main { display:grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap:16px; padding:16px 24px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:16px; }
+  .card h2 { font-size:15px; margin:0 0 10px; }
+  pre, textarea { font:14px/1.5 "JetBrains Mono", Menlo, Consolas, monospace; }
+  pre { background:#f1f3f7; border-radius:8px; padding:10px 12px; margin:0; white-space:pre-wrap; }
+  textarea { width:100%; min-height:190px; padding:10px 12px; border:1px solid var(--line); border-radius:8px; resize:vertical; }
+  button { font:inherit; border:1px solid var(--line); background:#fff; border-radius:8px; padding:7px 14px; cursor:pointer; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  button:disabled { opacity:.5; cursor:wait; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px; }
+  .muted { color:var(--muted); font-size:13px; }
+  .chip { display:inline-block; padding:3px 10px; border-radius:999px; font-size:13px; border:1px solid var(--line); margin:2px 4px 2px 0; }
+  .chip.mastered { background:#e6f4ec; border-color:#b7dfc6; color:var(--ok); }
+  .chip.not_mastered { background:#fbe9e7; border-color:#f0c3bd; color:var(--bad); }
+  .chip.unknown { background:#f1f3f7; color:var(--muted); }
+  .hint { border-left:4px solid var(--accent); padding:8px 12px; background:#eef2fc; border-radius:6px; }
+  .question { border-left:4px solid var(--warn); padding:8px 12px; background:#fdf4e7; border-radius:6px; }
+  .material { border-left:4px solid var(--bad); padding:8px 12px; background:#fdf0ee; border-radius:6px; white-space:pre-wrap; }
+  .success { color:var(--ok); font-weight:600; }
+  .error { color:var(--bad); }
+  .note { color:var(--warn); }
+  .deadend { border-left:4px solid var(--bad); padding:8px 12px; background:#fdf0ee; border-radius:6px; }
+  input[type=text] { font:inherit; padding:7px 10px; border:1px solid var(--line); border-radius:8px; min-width:220px; }
+  select { font:inherit; padding:6px 8px; border-radius:8px; border:1px solid var(--line); }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  td, th { text-align:left; padding:4px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+  details summary { cursor:pointer; color:var(--muted); font-size:13px; margin-top:10px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Підказки до доведень у Lean 4</h1>
+  <label class="muted">Задача:
+    <select id="task"></select>
+  </label>
+  <label class="muted">Студент:
+    <select id="student"></select>
+  </label>
+  <span id="profile"></span>
+  <button id="reset" title="Повернути профіль студента до початкового">Скинути профіль</button>
+</header>
+
+<main>
+  <section>
+    <div class="card">
+      <h2 id="taskTitle">Задача</h2>
+      <p id="taskStatement" class="muted"></p>
+      <pre id="taskHeader"></pre>
+      <p class="muted" style="margin:10px 0 6px">Твоє доведення (кожен крок — окремий рядок):</p>
+      <textarea id="body" spellcheck="false" placeholder="наприклад: obtain ⟨k, hk⟩ := ha"></textarea>
+      <div class="row">
+        <span class="muted">Вставити:</span>
+        <button data-ins="⟨">⟨</button><button data-ins="⟩">⟩</button>
+        <span style="flex:1"></span>
+        <button id="check">Перевірити</button>
+        <button id="recommend" class="primary">Підказка</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Стан доведення</h2>
+      <div id="state" class="muted">Натисни «Перевірити», щоб побачити, що вже є і що лишилось довести (⊢).</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card">
+      <h2>Підказка</h2>
+      <div id="advice" class="muted">Застряг(ла)? Натисни «Підказка».</div>
+    </div>
+    <div class="card">
+      <h2>Журнал дій студента</h2>
+      <div id="journal" class="muted">—</div>
+    </div>
+  </section>
+</main>
+
+<script>
+const API = location.protocol.startsWith("http") ? "" : "http://localhost:8765";
+const $ = id => document.getElementById(id);
+const STATE_UA = { mastered: "опановано", not_mastered: "не опановано", unknown: "невідомо" };
+const STRATEGY_UA = { definition: "через означення", modular: "через остачі", none: "ще не обрана" };
+let methods = {};
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+const sid = () => $("student").value;
+const tid = () => $("task").value;
+let tasks = [];
+
+async function api(path, body) {
+  const res = await fetch(API + path, body === undefined ? {} :
+    { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ taskId: tid(), ...body }) });
+  return res.json();
+}
+
+async function busy(fn) {
+  document.querySelectorAll("button").forEach(b => b.disabled = true);
+  try { await fn(); } catch (e) { $("advice").innerHTML = `<p class="error">Сервіс недоступний: ${esc(e.message)}</p>`; }
+  finally { document.querySelectorAll("button").forEach(b => b.disabled = false); }
+}
+
+async function loadStudents(keep) {
+  const list = await api("/api/students");
+  const cur = keep || sid();
+  $("student").innerHTML = list.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
+  if (cur) $("student").value = cur;
+  const me = list.find(s => s.id === sid());
+  $("profile").innerHTML = Object.entries(me.profile).map(([m, st]) =>
+    `<span class="chip ${st}" title="${STATE_UA[st]}">${esc(methods[m]?.title || m)}: ${STATE_UA[st]}</span>`).join("");
+  loadJournal();
+}
+
+async function loadJournal() {
+  const rows = await api("/api/journal/" + sid());
+  if (!rows.length) { $("journal").textContent = "Поки порожньо."; return; }
+  const text = r => {
+    const d = r.details;
+    if (r.event === "recommend") return `підказка: крок ${d.best} (метод «${methods[d.method]?.title}», ${STATE_UA[d.methodState]})`;
+    if (r.event === "answer") return `відповідь на питання («${methods[d.method]?.title}»): ${d.correct ? "правильно" : "неправильно"}`;
+    if (r.event === "check") return d.solved ? "перевірка: доведено ✓" : `перевірка: помилок ${d.errors}`;
+    if (r.event === "material_read") return `прочитано міні-урок («${methods[d.method]?.title}»)`;
+    if (r.event === "solved") return `доведено (методи: ${(d.methods || []).map(m => methods[m]?.title || m).join(", ")})`;
+    if (r.event === "profile_update") return `профіль: «${methods[d.method]?.title}» → опановано (доведень: ${d.evidence})`;
+    if (r.event === "dead_end") return `глухий кут на рядку ${d.line}: ${d.text}`;
+    return r.event;
+  };
+  $("journal").innerHTML = `<table>${rows.map(r => `<tr><td class="muted">${r.ts.slice(11)}</td><td>${esc(text(r))}</td></tr>`).join("")}</table>`;
+}
+
+function renderErrors(errors) {
+  return (errors || []).map(e => {
+    const where = e.line ? `Рядок ${e.line}: ` : "";
+    if (e.explanation) return `<p class="error">${where}${esc(e.explanation)}</p>
+      <details><summary>Повідомлення Lean</summary><pre>${esc(e.message)}</pre></details>`;
+    return `<p class="error">${where}${esc(e.message)}</p>`;
+  }).join("");
+}
+
+async function check() {
+  const r = await api("/api/check", { studentId: sid(), body: $("body").value });
+  if (r.solved) {
+    const up = (r.profileUpdated || []).map(m => methods[m]?.title || m);
+    $("state").innerHTML = `<p class="success">Доведено ✓ Lean прийняв усе доведення.</p>`
+      + (up.length ? `<p class="note">Профіль оновлено: опановано — ${esc(up.join(", "))}.</p>` : "");
+    await loadStudents();
+  }
+  else $("state").innerHTML = renderErrors(r.errors)
+    + (r.notes || []).map(n => `<p class="note">${esc(n)}</p>`).join("")
+    + (r.goals ? `<pre>${esc(r.goals)}</pre>` : "");
+  loadJournal();
+}
+
+function why(r) {
+  if (!r.candidates) return "";
+  return `<details><summary>Чому саме ця підказка?</summary>
+    <p class="muted">Стратегія студента: <b>${STRATEGY_UA[r.strategy] || r.strategy}</b>.
+    Lean перевірив кроки з бази знань; допустимі кроки ранжовано за відповідністю стратегії, вивченістю методу та просуванням доведення.</p>
+    <table><tr><th>Крок</th><th>Метод</th><th>Бали</th></tr>
+    ${r.candidates.map(c => `<tr><td><code>${esc(c.id)}</code></td><td>${esc(methods[c.method]?.title || c.method)}</td><td>${c.score}</td></tr>`).join("")}
+    </table></details>`;
+}
+
+async function recommend() {
+  const r = await api("/api/recommend", { studentId: sid(), body: $("body").value });
+  const box = $("advice");
+  if (r.type === "invalid") {
+    box.innerHTML = `<p>Спершу виправ доведення:</p>` + renderErrors(r.errors);
+  } else if (r.type === "deadend") {
+    box.innerHTML = `<div class="deadend"><b>Глухий кут.</b> ${esc(r.message)}
+      <pre style="margin-top:8px">${esc(r.lineText)}</pre></div>`;
+    if (r.next) renderDecision(r.next, box, "Підказка для стану перед цим рядком:");
+  } else if (r.type === "error") {
+    box.innerHTML = `<p>${esc(r.message)}</p>` + renderErrors(r.errors);
+    if (r.next) renderDecision(r.next, box, "");
+  } else {
+    box.innerHTML = "";
+    renderDecision(r, box, "");
+  }
+  loadJournal();
+}
+
+function renderDecision(r, box, lead) {
+  const div = document.createElement("div");
+  if (lead) div.innerHTML = `<p class="muted" style="margin:12px 0 6px">${esc(lead)}</p>`;
+  if (r.type === "hint") {
+    div.innerHTML += `<div class="hint">${esc(r.hint)}</div>
+      <details><summary>Показати синтаксис Lean</summary><pre>${esc(r.tacticNote)}</pre></details>` + why(r);
+  } else if (r.type === "question") {
+    div.innerHTML += `<div class="question"><p style="margin:0 0 8px">Спершу коротке питання (метод «${esc(r.methodTitle)}»):</p>
+      <b>${esc(r.question)}</b>
+      <div class="row"><input type="text" id="ans" placeholder="Твоя відповідь"><button class="primary" id="send">Відповісти</button></div></div>` + why(r);
+  } else if (r.type === "material") {
+    box.appendChild(div);
+    showMaterial(r.method, r.material, "Цей метод ще не опановано. Перед підказкою — короткий матеріал:", div);
+    return;
+  } else {
+    div.innerHTML += `<p>${esc(r.message || "")}</p>`;
+  }
+  box.appendChild(div);
+  if (r.type === "question") {
+    $("send").onclick = () => busy(() => sendAnswer(r.method));
+    $("ans").onkeydown = e => { if (e.key === "Enter") busy(() => sendAnswer(r.method)); };
+    $("ans").focus();
+  }
+}
+
+function showMaterial(method, material, lead, target) {
+  (target || $("advice")).innerHTML = `<p>${esc(lead)}</p><div class="material"><b>${esc(material.title)}</b>\n\n${esc(material.body)}</div>
+    <div class="row"><button class="primary" id="readDone">Прочитав(ла) — спробувати ще раз</button></div>`;
+  $("readDone").onclick = () => busy(async () => {
+    await api("/api/material-read", { studentId: sid(), method });
+    await loadStudents();
+    await recommend();
+  });
+}
+
+async function sendAnswer(method) {
+  const r = await api("/api/answer", { studentId: sid(), method, answer: $("ans").value });
+  await loadStudents();
+  if (r.correct) await recommend();
+  else showMaterial(method, r.material, `${r.message} (очікувана відповідь, наприклад: ${r.expected})`);
+}
+
+document.querySelectorAll("[data-ins]").forEach(b => b.onclick = () => {
+  const t = $("body"), s = t.selectionStart;
+  t.setRangeText(b.dataset.ins, s, t.selectionEnd, "end"); t.focus();
+});
+$("body").addEventListener("keydown", e => {
+  if (e.key === "Tab") { e.preventDefault(); $("body").setRangeText("  ", $("body").selectionStart, $("body").selectionEnd, "end"); }
+});
+$("check").onclick = () => busy(check);
+$("recommend").onclick = () => busy(recommend);
+function showTask() {
+  const t = tasks.find(x => x.id === tid());
+  $("taskTitle").textContent = t.title;
+  $("taskStatement").textContent = t.statement;
+  $("taskHeader").textContent = t.header;
+  $("body").value = "";
+  $("state").textContent = "Натисни «Перевірити», щоб побачити, що вже є і що лишилось довести (⊢).";
+  $("advice").textContent = "Застряг(ла)? Натисни «Підказка».";
+}
+$("task").onchange = showTask;
+$("student").onchange = () => busy(async () => {
+  await loadStudents(); $("advice").textContent = "Застряг(ла)? Натисни «Підказка».";
+});
+$("reset").onclick = () => busy(async () => { await api("/api/reset", { studentId: sid() }); await loadStudents(); });
+
+busy(async () => {
+  methods = await api("/api/methods");
+  tasks = await api("/api/tasks");
+  $("task").innerHTML = tasks.map(t => `<option value="${t.id}">${esc(t.title)}</option>`).join("");
+  showTask();
+  await loadStudents("s1");
+});
+</script>
+</body>
+</html>

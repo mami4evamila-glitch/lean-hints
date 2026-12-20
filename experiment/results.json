@@ -1,0 +1,28 @@
+{
+  "labels": "author",
+  "states": 33,
+  "profiles": 4,
+  "cases": 132,
+  "methods": {
+    "random": {
+      "precision_at_1": 0.62,
+      "hit_at_3": 0.885,
+      "mrr": 0.714
+    },
+    "kb_order": {
+      "precision_at_1": 0.727,
+      "hit_at_3": 0.727,
+      "mrr": 0.779
+    },
+    "no_profile": {
+      "precision_at_1": 0.841,
+      "hit_at_3": 1.0,
+      "mrr": 0.92
+    },
+    "full": {
+      "precision_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "mrr": 1.0
+    }
+  }
+}

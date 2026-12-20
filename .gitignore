@@ -1,0 +1,3 @@
+lean/.lake/
+data/*.db
+__pycache__/
