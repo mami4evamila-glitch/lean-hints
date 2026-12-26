@@ -1,0 +1,3001 @@
+state,goal,profile,mastered_methods,candidate,hint,lean,rater1,rater2
+odd_add_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a + b)",P0_novice,—,def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+odd_add_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a + b)",P0_novice,—,mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 1 := by omega,,
+odd_add_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a + b)",P0_novice,—,def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a + b)",P0_novice,—,def_obtain_hb,"Умова hb каже, що b = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := hb",,
+odd_add_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a + b)",P0_novice,—,auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+odd_add_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a + b)",P0_novice,—,mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+odd_add_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a + b)",P0_novice,—,def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+odd_add_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a + b)",P0_novice,—,def_unfold_hb,Що саме означає «b непарне»? Розкрий означення в умові hb.,unfold Hints.Odd at hb,,
+odd_add_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a + b)",P0_novice,—,mod_ha,Яку остачу дає a при діленні на 2? Запиши це як окремий факт.,have ha2 : (a) % 2 = 1 := by omega,,
+odd_add_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a + b)",P1_definition,definition,def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+odd_add_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a + b)",P1_definition,definition,mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 1 := by omega,,
+odd_add_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a + b)",P1_definition,definition,def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a + b)",P1_definition,definition,def_obtain_hb,"Умова hb каже, що b = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := hb",,
+odd_add_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a + b)",P1_definition,definition,auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+odd_add_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a + b)",P1_definition,definition,mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+odd_add_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a + b)",P1_definition,definition,def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+odd_add_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a + b)",P1_definition,definition,def_unfold_hb,Що саме означає «b непарне»? Розкрий означення в умові hb.,unfold Hints.Odd at hb,,
+odd_add_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a + b)",P1_definition,definition,mod_ha,Яку остачу дає a при діленні на 2? Запиши це як окремий факт.,have ha2 : (a) % 2 = 1 := by omega,,
+odd_add_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a + b)",P2_def_mod,"definition, modular",def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+odd_add_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a + b)",P2_def_mod,"definition, modular",mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 1 := by omega,,
+odd_add_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a + b)",P2_def_mod,"definition, modular",def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a + b)",P2_def_mod,"definition, modular",def_obtain_hb,"Умова hb каже, що b = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := hb",,
+odd_add_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a + b)",P2_def_mod,"definition, modular",auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+odd_add_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a + b)",P2_def_mod,"definition, modular",mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+odd_add_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a + b)",P2_def_mod,"definition, modular",def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+odd_add_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a + b)",P2_def_mod,"definition, modular",def_unfold_hb,Що саме означає «b непарне»? Розкрий означення в умові hb.,unfold Hints.Odd at hb,,
+odd_add_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a + b)",P2_def_mod,"definition, modular",mod_ha,Яку остачу дає a при діленні на 2? Запиши це як окремий факт.,have ha2 : (a) % 2 = 1 := by omega,,
+odd_add_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a + b)",P3_all,"definition, modular, automation",def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+odd_add_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a + b)",P3_all,"definition, modular, automation",mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 1 := by omega,,
+odd_add_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a + b)",P3_all,"definition, modular, automation",def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a + b)",P3_all,"definition, modular, automation",def_obtain_hb,"Умова hb каже, що b = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := hb",,
+odd_add_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a + b)",P3_all,"definition, modular, automation",auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+odd_add_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a + b)",P3_all,"definition, modular, automation",mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+odd_add_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a + b)",P3_all,"definition, modular, automation",def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+odd_add_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a + b)",P3_all,"definition, modular, automation",def_unfold_hb,Що саме означає «b непарне»? Розкрий означення в умові hb.,unfold Hints.Odd at hb,,
+odd_add_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a + b)",P3_all,"definition, modular, automation",mod_ha,Яку остачу дає a при діленні на 2? Запиши це як окремий факт.,have ha2 : (a) % 2 = 1 := by omega,,
+odd_add_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a + b)",P0_novice,—,def_obtain_hb,"Умова hb каже, що b = 2·m + 1 для деякого цілого m. Як дістати це m з умови?","obtain ⟨m, hm⟩ := hb",,
+odd_add_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a + b)",P0_novice,—,auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+odd_add_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a + b)",P0_novice,—,mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+odd_add_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a + b)",P0_novice,—,def_unfold_hb,Що саме означає «b непарне»? Розкрий означення в умові hb.,unfold Hints.Odd at hb,,
+odd_add_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a + b)",P0_novice,—,mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 1 := by omega,,
+odd_add_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a + b)",P0_novice,—,def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a + b)",P1_definition,definition,def_obtain_hb,"Умова hb каже, що b = 2·m + 1 для деякого цілого m. Як дістати це m з умови?","obtain ⟨m, hm⟩ := hb",,
+odd_add_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a + b)",P1_definition,definition,auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+odd_add_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a + b)",P1_definition,definition,mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+odd_add_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a + b)",P1_definition,definition,def_unfold_hb,Що саме означає «b непарне»? Розкрий означення в умові hb.,unfold Hints.Odd at hb,,
+odd_add_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a + b)",P1_definition,definition,mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 1 := by omega,,
+odd_add_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a + b)",P1_definition,definition,def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a + b)",P2_def_mod,"definition, modular",def_obtain_hb,"Умова hb каже, що b = 2·m + 1 для деякого цілого m. Як дістати це m з умови?","obtain ⟨m, hm⟩ := hb",,
+odd_add_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a + b)",P2_def_mod,"definition, modular",auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+odd_add_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a + b)",P2_def_mod,"definition, modular",mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+odd_add_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a + b)",P2_def_mod,"definition, modular",def_unfold_hb,Що саме означає «b непарне»? Розкрий означення в умові hb.,unfold Hints.Odd at hb,,
+odd_add_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a + b)",P2_def_mod,"definition, modular",mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 1 := by omega,,
+odd_add_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a + b)",P2_def_mod,"definition, modular",def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a + b)",P3_all,"definition, modular, automation",def_obtain_hb,"Умова hb каже, що b = 2·m + 1 для деякого цілого m. Як дістати це m з умови?","obtain ⟨m, hm⟩ := hb",,
+odd_add_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a + b)",P3_all,"definition, modular, automation",auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+odd_add_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a + b)",P3_all,"definition, modular, automation",mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+odd_add_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a + b)",P3_all,"definition, modular, automation",def_unfold_hb,Що саме означає «b непарне»? Розкрий означення в умові hb.,unfold Hints.Odd at hb,,
+odd_add_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a + b)",P3_all,"definition, modular, automation",mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 1 := by omega,,
+odd_add_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a + b)",P3_all,"definition, modular, automation",def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_odd/definition/2,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = 2 * m + 1
+⊢ Even (a + b)",P0_novice,—,auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+odd_add_odd/definition/2,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = 2 * m + 1
+⊢ Even (a + b)",P0_novice,—,mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+odd_add_odd/definition/2,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = 2 * m + 1
+⊢ Even (a + b)",P0_novice,—,def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_odd/definition/2,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = 2 * m + 1
+⊢ Even (a + b)",P1_definition,definition,auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+odd_add_odd/definition/2,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = 2 * m + 1
+⊢ Even (a + b)",P1_definition,definition,mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+odd_add_odd/definition/2,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = 2 * m + 1
+⊢ Even (a + b)",P1_definition,definition,def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_odd/definition/2,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = 2 * m + 1
+⊢ Even (a + b)",P2_def_mod,"definition, modular",auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+odd_add_odd/definition/2,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = 2 * m + 1
+⊢ Even (a + b)",P2_def_mod,"definition, modular",mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+odd_add_odd/definition/2,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = 2 * m + 1
+⊢ Even (a + b)",P2_def_mod,"definition, modular",def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_odd/definition/2,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = 2 * m + 1
+⊢ Even (a + b)",P3_all,"definition, modular, automation",auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+odd_add_odd/definition/2,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = 2 * m + 1
+⊢ Even (a + b)",P3_all,"definition, modular, automation",mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+odd_add_odd/definition/2,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = 2 * m + 1
+⊢ Even (a + b)",P3_all,"definition, modular, automation",def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_odd/definition/3,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = 2 * m + 1
+⊢ a + b = k + m + 1 + (k + m + 1)",P0_novice,—,finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+odd_add_odd/definition/3,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = 2 * m + 1
+⊢ a + b = k + m + 1 + (k + m + 1)",P1_definition,definition,finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+odd_add_odd/definition/3,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = 2 * m + 1
+⊢ a + b = k + m + 1 + (k + m + 1)",P2_def_mod,"definition, modular",finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+odd_add_odd/definition/3,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = 2 * m + 1
+⊢ a + b = k + m + 1 + (k + m + 1)",P3_all,"definition, modular, automation",finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+odd_add_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a + b)",P0_novice,—,def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a + b)",P0_novice,—,def_unfold_hb,Що саме означає «b непарне»? Розкрий означення в умові hb.,unfold Hints.Odd at hb,,
+odd_add_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a + b)",P0_novice,—,auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+odd_add_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a + b)",P0_novice,—,def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+odd_add_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a + b)",P0_novice,—,mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+odd_add_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a + b)",P0_novice,—,mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 1 := by omega,,
+odd_add_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a + b)",P0_novice,—,def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+odd_add_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a + b)",P0_novice,—,def_obtain_hb,"Умова hb каже, що b = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := hb",,
+odd_add_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a + b)",P1_definition,definition,def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a + b)",P1_definition,definition,def_unfold_hb,Що саме означає «b непарне»? Розкрий означення в умові hb.,unfold Hints.Odd at hb,,
+odd_add_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a + b)",P1_definition,definition,auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+odd_add_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a + b)",P1_definition,definition,def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+odd_add_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a + b)",P1_definition,definition,mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+odd_add_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a + b)",P1_definition,definition,mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 1 := by omega,,
+odd_add_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a + b)",P1_definition,definition,def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+odd_add_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a + b)",P1_definition,definition,def_obtain_hb,"Умова hb каже, що b = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := hb",,
+odd_add_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a + b)",P2_def_mod,"definition, modular",def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a + b)",P2_def_mod,"definition, modular",def_unfold_hb,Що саме означає «b непарне»? Розкрий означення в умові hb.,unfold Hints.Odd at hb,,
+odd_add_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a + b)",P2_def_mod,"definition, modular",auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+odd_add_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a + b)",P2_def_mod,"definition, modular",def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+odd_add_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a + b)",P2_def_mod,"definition, modular",mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+odd_add_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a + b)",P2_def_mod,"definition, modular",mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 1 := by omega,,
+odd_add_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a + b)",P2_def_mod,"definition, modular",def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+odd_add_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a + b)",P2_def_mod,"definition, modular",def_obtain_hb,"Умова hb каже, що b = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := hb",,
+odd_add_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a + b)",P3_all,"definition, modular, automation",def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a + b)",P3_all,"definition, modular, automation",def_unfold_hb,Що саме означає «b непарне»? Розкрий означення в умові hb.,unfold Hints.Odd at hb,,
+odd_add_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a + b)",P3_all,"definition, modular, automation",auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+odd_add_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a + b)",P3_all,"definition, modular, automation",def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+odd_add_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a + b)",P3_all,"definition, modular, automation",mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+odd_add_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a + b)",P3_all,"definition, modular, automation",mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 1 := by omega,,
+odd_add_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a + b)",P3_all,"definition, modular, automation",def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+odd_add_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a + b)",P3_all,"definition, modular, automation",def_obtain_hb,"Умова hb каже, що b = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := hb",,
+odd_add_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a + b)",P0_novice,—,def_unfold_hb,Що саме означає «b непарне»? Розкрий означення в умові hb.,unfold Hints.Odd at hb,,
+odd_add_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a + b)",P0_novice,—,def_obtain_hb,"Умова hb каже, що b = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := hb",,
+odd_add_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a + b)",P0_novice,—,def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+odd_add_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a + b)",P0_novice,—,auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+odd_add_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a + b)",P0_novice,—,def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a + b)",P0_novice,—,def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+odd_add_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a + b)",P0_novice,—,mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+odd_add_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a + b)",P1_definition,definition,def_unfold_hb,Що саме означає «b непарне»? Розкрий означення в умові hb.,unfold Hints.Odd at hb,,
+odd_add_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a + b)",P1_definition,definition,def_obtain_hb,"Умова hb каже, що b = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := hb",,
+odd_add_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a + b)",P1_definition,definition,def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+odd_add_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a + b)",P1_definition,definition,auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+odd_add_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a + b)",P1_definition,definition,def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a + b)",P1_definition,definition,def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+odd_add_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a + b)",P1_definition,definition,mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+odd_add_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a + b)",P2_def_mod,"definition, modular",def_unfold_hb,Що саме означає «b непарне»? Розкрий означення в умові hb.,unfold Hints.Odd at hb,,
+odd_add_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a + b)",P2_def_mod,"definition, modular",def_obtain_hb,"Умова hb каже, що b = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := hb",,
+odd_add_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a + b)",P2_def_mod,"definition, modular",def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+odd_add_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a + b)",P2_def_mod,"definition, modular",auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+odd_add_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a + b)",P2_def_mod,"definition, modular",def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a + b)",P2_def_mod,"definition, modular",def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+odd_add_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a + b)",P2_def_mod,"definition, modular",mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+odd_add_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a + b)",P3_all,"definition, modular, automation",def_unfold_hb,Що саме означає «b непарне»? Розкрий означення в умові hb.,unfold Hints.Odd at hb,,
+odd_add_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a + b)",P3_all,"definition, modular, automation",def_obtain_hb,"Умова hb каже, що b = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := hb",,
+odd_add_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a + b)",P3_all,"definition, modular, automation",def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+odd_add_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a + b)",P3_all,"definition, modular, automation",auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+odd_add_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a + b)",P3_all,"definition, modular, automation",def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a + b)",P3_all,"definition, modular, automation",def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+odd_add_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a + b)",P3_all,"definition, modular, automation",mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+odd_add_odd/modular/3,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ a + b = (a + b) / 2 + (a + b) / 2",P0_novice,—,finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+odd_add_odd/modular/3,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ a + b = (a + b) / 2 + (a + b) / 2",P1_definition,definition,finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+odd_add_odd/modular/3,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ a + b = (a + b) / 2 + (a + b) / 2",P2_def_mod,"definition, modular",finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+odd_add_odd/modular/3,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ a + b = (a + b) / 2 + (a + b) / 2",P3_all,"definition, modular, automation",finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+even_add_even/start,"a b : Int
+ha : Even a
+hb : Even b
+⊢ Even (a + b)",P0_novice,—,mod_ha,Яку остачу дає a при діленні на 2? Запиши це як окремий факт.,have ha2 : (a) % 2 = 0 := by omega,,
+even_add_even/start,"a b : Int
+ha : Even a
+hb : Even b
+⊢ Even (a + b)",P0_novice,—,def_unfold_hb,Що саме означає «b парне»? Розкрий означення в умові hb.,unfold Hints.Even at hb,,
+even_add_even/start,"a b : Int
+ha : Even a
+hb : Even b
+⊢ Even (a + b)",P0_novice,—,def_obtain_ha,"Умова ha каже, що a = k + k для деякого цілого k. Дістань це k з умови.","obtain ⟨k, hk⟩ := ha",,
+even_add_even/start,"a b : Int
+ha : Even a
+hb : Even b
+⊢ Even (a + b)",P0_novice,—,mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+even_add_even/start,"a b : Int
+ha : Even a
+hb : Even b
+⊢ Even (a + b)",P0_novice,—,def_obtain_hb,"Умова hb каже, що b = k + k для деякого цілого k. Дістань це k з умови.","obtain ⟨k, hk⟩ := hb",,
+even_add_even/start,"a b : Int
+ha : Even a
+hb : Even b
+⊢ Even (a + b)",P0_novice,—,def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+even_add_even/start,"a b : Int
+ha : Even a
+hb : Even b
+⊢ Even (a + b)",P0_novice,—,def_unfold_ha,Що саме означає «a парне»? Розкрий означення в умові ha.,unfold Hints.Even at ha,,
+even_add_even/start,"a b : Int
+ha : Even a
+hb : Even b
+⊢ Even (a + b)",P0_novice,—,auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+even_add_even/start,"a b : Int
+ha : Even a
+hb : Even b
+⊢ Even (a + b)",P0_novice,—,mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 0 := by omega,,
+even_add_even/start,"a b : Int
+ha : Even a
+hb : Even b
+⊢ Even (a + b)",P1_definition,definition,mod_ha,Яку остачу дає a при діленні на 2? Запиши це як окремий факт.,have ha2 : (a) % 2 = 0 := by omega,,
+even_add_even/start,"a b : Int
+ha : Even a
+hb : Even b
+⊢ Even (a + b)",P1_definition,definition,def_unfold_hb,Що саме означає «b парне»? Розкрий означення в умові hb.,unfold Hints.Even at hb,,
+even_add_even/start,"a b : Int
+ha : Even a
+hb : Even b
+⊢ Even (a + b)",P1_definition,definition,def_obtain_ha,"Умова ha каже, що a = k + k для деякого цілого k. Дістань це k з умови.","obtain ⟨k, hk⟩ := ha",,
+even_add_even/start,"a b : Int
+ha : Even a
+hb : Even b
+⊢ Even (a + b)",P1_definition,definition,mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+even_add_even/start,"a b : Int
+ha : Even a
+hb : Even b
+⊢ Even (a + b)",P1_definition,definition,def_obtain_hb,"Умова hb каже, що b = k + k для деякого цілого k. Дістань це k з умови.","obtain ⟨k, hk⟩ := hb",,
+even_add_even/start,"a b : Int
+ha : Even a
+hb : Even b
+⊢ Even (a + b)",P1_definition,definition,def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+even_add_even/start,"a b : Int
+ha : Even a
+hb : Even b
+⊢ Even (a + b)",P1_definition,definition,def_unfold_ha,Що саме означає «a парне»? Розкрий означення в умові ha.,unfold Hints.Even at ha,,
+even_add_even/start,"a b : Int
+ha : Even a
+hb : Even b
+⊢ Even (a + b)",P1_definition,definition,auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+even_add_even/start,"a b : Int
+ha : Even a
+hb : Even b
+⊢ Even (a + b)",P1_definition,definition,mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 0 := by omega,,
+even_add_even/start,"a b : Int
+ha : Even a
+hb : Even b
+⊢ Even (a + b)",P2_def_mod,"definition, modular",mod_ha,Яку остачу дає a при діленні на 2? Запиши це як окремий факт.,have ha2 : (a) % 2 = 0 := by omega,,
+even_add_even/start,"a b : Int
+ha : Even a
+hb : Even b
+⊢ Even (a + b)",P2_def_mod,"definition, modular",def_unfold_hb,Що саме означає «b парне»? Розкрий означення в умові hb.,unfold Hints.Even at hb,,
+even_add_even/start,"a b : Int
+ha : Even a
+hb : Even b
+⊢ Even (a + b)",P2_def_mod,"definition, modular",def_obtain_ha,"Умова ha каже, що a = k + k для деякого цілого k. Дістань це k з умови.","obtain ⟨k, hk⟩ := ha",,
+even_add_even/start,"a b : Int
+ha : Even a
+hb : Even b
+⊢ Even (a + b)",P2_def_mod,"definition, modular",mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+even_add_even/start,"a b : Int
+ha : Even a
+hb : Even b
+⊢ Even (a + b)",P2_def_mod,"definition, modular",def_obtain_hb,"Умова hb каже, що b = k + k для деякого цілого k. Дістань це k з умови.","obtain ⟨k, hk⟩ := hb",,
+even_add_even/start,"a b : Int
+ha : Even a
+hb : Even b
+⊢ Even (a + b)",P2_def_mod,"definition, modular",def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+even_add_even/start,"a b : Int
+ha : Even a
+hb : Even b
+⊢ Even (a + b)",P2_def_mod,"definition, modular",def_unfold_ha,Що саме означає «a парне»? Розкрий означення в умові ha.,unfold Hints.Even at ha,,
+even_add_even/start,"a b : Int
+ha : Even a
+hb : Even b
+⊢ Even (a + b)",P2_def_mod,"definition, modular",auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+even_add_even/start,"a b : Int
+ha : Even a
+hb : Even b
+⊢ Even (a + b)",P2_def_mod,"definition, modular",mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 0 := by omega,,
+even_add_even/start,"a b : Int
+ha : Even a
+hb : Even b
+⊢ Even (a + b)",P3_all,"definition, modular, automation",mod_ha,Яку остачу дає a при діленні на 2? Запиши це як окремий факт.,have ha2 : (a) % 2 = 0 := by omega,,
+even_add_even/start,"a b : Int
+ha : Even a
+hb : Even b
+⊢ Even (a + b)",P3_all,"definition, modular, automation",def_unfold_hb,Що саме означає «b парне»? Розкрий означення в умові hb.,unfold Hints.Even at hb,,
+even_add_even/start,"a b : Int
+ha : Even a
+hb : Even b
+⊢ Even (a + b)",P3_all,"definition, modular, automation",def_obtain_ha,"Умова ha каже, що a = k + k для деякого цілого k. Дістань це k з умови.","obtain ⟨k, hk⟩ := ha",,
+even_add_even/start,"a b : Int
+ha : Even a
+hb : Even b
+⊢ Even (a + b)",P3_all,"definition, modular, automation",mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+even_add_even/start,"a b : Int
+ha : Even a
+hb : Even b
+⊢ Even (a + b)",P3_all,"definition, modular, automation",def_obtain_hb,"Умова hb каже, що b = k + k для деякого цілого k. Дістань це k з умови.","obtain ⟨k, hk⟩ := hb",,
+even_add_even/start,"a b : Int
+ha : Even a
+hb : Even b
+⊢ Even (a + b)",P3_all,"definition, modular, automation",def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+even_add_even/start,"a b : Int
+ha : Even a
+hb : Even b
+⊢ Even (a + b)",P3_all,"definition, modular, automation",def_unfold_ha,Що саме означає «a парне»? Розкрий означення в умові ha.,unfold Hints.Even at ha,,
+even_add_even/start,"a b : Int
+ha : Even a
+hb : Even b
+⊢ Even (a + b)",P3_all,"definition, modular, automation",auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+even_add_even/start,"a b : Int
+ha : Even a
+hb : Even b
+⊢ Even (a + b)",P3_all,"definition, modular, automation",mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 0 := by omega,,
+even_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = k + k
+⊢ Even (a + b)",P0_novice,—,auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+even_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = k + k
+⊢ Even (a + b)",P0_novice,—,mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+even_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = k + k
+⊢ Even (a + b)",P0_novice,—,def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+even_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = k + k
+⊢ Even (a + b)",P0_novice,—,def_unfold_hb,Що саме означає «b парне»? Розкрий означення в умові hb.,unfold Hints.Even at hb,,
+even_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = k + k
+⊢ Even (a + b)",P0_novice,—,mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 0 := by omega,,
+even_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = k + k
+⊢ Even (a + b)",P0_novice,—,def_obtain_hb,"Умова hb каже, що b = m + m для деякого цілого m. Дістань це m з умови.","obtain ⟨m, hm⟩ := hb",,
+even_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = k + k
+⊢ Even (a + b)",P1_definition,definition,auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+even_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = k + k
+⊢ Even (a + b)",P1_definition,definition,mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+even_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = k + k
+⊢ Even (a + b)",P1_definition,definition,def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+even_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = k + k
+⊢ Even (a + b)",P1_definition,definition,def_unfold_hb,Що саме означає «b парне»? Розкрий означення в умові hb.,unfold Hints.Even at hb,,
+even_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = k + k
+⊢ Even (a + b)",P1_definition,definition,mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 0 := by omega,,
+even_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = k + k
+⊢ Even (a + b)",P1_definition,definition,def_obtain_hb,"Умова hb каже, що b = m + m для деякого цілого m. Дістань це m з умови.","obtain ⟨m, hm⟩ := hb",,
+even_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = k + k
+⊢ Even (a + b)",P2_def_mod,"definition, modular",auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+even_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = k + k
+⊢ Even (a + b)",P2_def_mod,"definition, modular",mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+even_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = k + k
+⊢ Even (a + b)",P2_def_mod,"definition, modular",def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+even_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = k + k
+⊢ Even (a + b)",P2_def_mod,"definition, modular",def_unfold_hb,Що саме означає «b парне»? Розкрий означення в умові hb.,unfold Hints.Even at hb,,
+even_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = k + k
+⊢ Even (a + b)",P2_def_mod,"definition, modular",mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 0 := by omega,,
+even_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = k + k
+⊢ Even (a + b)",P2_def_mod,"definition, modular",def_obtain_hb,"Умова hb каже, що b = m + m для деякого цілого m. Дістань це m з умови.","obtain ⟨m, hm⟩ := hb",,
+even_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = k + k
+⊢ Even (a + b)",P3_all,"definition, modular, automation",auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+even_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = k + k
+⊢ Even (a + b)",P3_all,"definition, modular, automation",mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+even_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = k + k
+⊢ Even (a + b)",P3_all,"definition, modular, automation",def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+even_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = k + k
+⊢ Even (a + b)",P3_all,"definition, modular, automation",def_unfold_hb,Що саме означає «b парне»? Розкрий означення в умові hb.,unfold Hints.Even at hb,,
+even_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = k + k
+⊢ Even (a + b)",P3_all,"definition, modular, automation",mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 0 := by omega,,
+even_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = k + k
+⊢ Even (a + b)",P3_all,"definition, modular, automation",def_obtain_hb,"Умова hb каже, що b = m + m для деякого цілого m. Дістань це m з умови.","obtain ⟨m, hm⟩ := hb",,
+even_add_even/definition/2,"a b k : Int
+hk : a = k + k
+m : Int
+hm : b = m + m
+⊢ Even (a + b)",P0_novice,—,auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+even_add_even/definition/2,"a b k : Int
+hk : a = k + k
+m : Int
+hm : b = m + m
+⊢ Even (a + b)",P0_novice,—,def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+even_add_even/definition/2,"a b k : Int
+hk : a = k + k
+m : Int
+hm : b = m + m
+⊢ Even (a + b)",P0_novice,—,mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+even_add_even/definition/2,"a b k : Int
+hk : a = k + k
+m : Int
+hm : b = m + m
+⊢ Even (a + b)",P1_definition,definition,auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+even_add_even/definition/2,"a b k : Int
+hk : a = k + k
+m : Int
+hm : b = m + m
+⊢ Even (a + b)",P1_definition,definition,def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+even_add_even/definition/2,"a b k : Int
+hk : a = k + k
+m : Int
+hm : b = m + m
+⊢ Even (a + b)",P1_definition,definition,mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+even_add_even/definition/2,"a b k : Int
+hk : a = k + k
+m : Int
+hm : b = m + m
+⊢ Even (a + b)",P2_def_mod,"definition, modular",auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+even_add_even/definition/2,"a b k : Int
+hk : a = k + k
+m : Int
+hm : b = m + m
+⊢ Even (a + b)",P2_def_mod,"definition, modular",def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+even_add_even/definition/2,"a b k : Int
+hk : a = k + k
+m : Int
+hm : b = m + m
+⊢ Even (a + b)",P2_def_mod,"definition, modular",mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+even_add_even/definition/2,"a b k : Int
+hk : a = k + k
+m : Int
+hm : b = m + m
+⊢ Even (a + b)",P3_all,"definition, modular, automation",auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+even_add_even/definition/2,"a b k : Int
+hk : a = k + k
+m : Int
+hm : b = m + m
+⊢ Even (a + b)",P3_all,"definition, modular, automation",def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+even_add_even/definition/2,"a b k : Int
+hk : a = k + k
+m : Int
+hm : b = m + m
+⊢ Even (a + b)",P3_all,"definition, modular, automation",mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+even_add_even/definition/3,"a b k : Int
+hk : a = k + k
+m : Int
+hm : b = m + m
+⊢ a + b = k + m + (k + m)",P0_novice,—,finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+even_add_even/definition/3,"a b k : Int
+hk : a = k + k
+m : Int
+hm : b = m + m
+⊢ a + b = k + m + (k + m)",P1_definition,definition,finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+even_add_even/definition/3,"a b k : Int
+hk : a = k + k
+m : Int
+hm : b = m + m
+⊢ a + b = k + m + (k + m)",P2_def_mod,"definition, modular",finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+even_add_even/definition/3,"a b k : Int
+hk : a = k + k
+m : Int
+hm : b = m + m
+⊢ a + b = k + m + (k + m)",P3_all,"definition, modular, automation",finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+even_add_even/modular/1,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+⊢ Even (a + b)",P0_novice,—,def_obtain_ha,"Умова ha каже, що a = k + k для деякого цілого k. Дістань це k з умови.","obtain ⟨k, hk⟩ := ha",,
+even_add_even/modular/1,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+⊢ Even (a + b)",P0_novice,—,def_unfold_ha,Що саме означає «a парне»? Розкрий означення в умові ha.,unfold Hints.Even at ha,,
+even_add_even/modular/1,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+⊢ Even (a + b)",P0_novice,—,mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 0 := by omega,,
+even_add_even/modular/1,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+⊢ Even (a + b)",P0_novice,—,auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+even_add_even/modular/1,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+⊢ Even (a + b)",P0_novice,—,def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+even_add_even/modular/1,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+⊢ Even (a + b)",P0_novice,—,def_obtain_hb,"Умова hb каже, що b = k + k для деякого цілого k. Дістань це k з умови.","obtain ⟨k, hk⟩ := hb",,
+even_add_even/modular/1,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+⊢ Even (a + b)",P0_novice,—,def_unfold_hb,Що саме означає «b парне»? Розкрий означення в умові hb.,unfold Hints.Even at hb,,
+even_add_even/modular/1,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+⊢ Even (a + b)",P0_novice,—,mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+even_add_even/modular/1,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+⊢ Even (a + b)",P1_definition,definition,def_obtain_ha,"Умова ha каже, що a = k + k для деякого цілого k. Дістань це k з умови.","obtain ⟨k, hk⟩ := ha",,
+even_add_even/modular/1,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+⊢ Even (a + b)",P1_definition,definition,def_unfold_ha,Що саме означає «a парне»? Розкрий означення в умові ha.,unfold Hints.Even at ha,,
+even_add_even/modular/1,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+⊢ Even (a + b)",P1_definition,definition,mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 0 := by omega,,
+even_add_even/modular/1,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+⊢ Even (a + b)",P1_definition,definition,auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+even_add_even/modular/1,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+⊢ Even (a + b)",P1_definition,definition,def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+even_add_even/modular/1,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+⊢ Even (a + b)",P1_definition,definition,def_obtain_hb,"Умова hb каже, що b = k + k для деякого цілого k. Дістань це k з умови.","obtain ⟨k, hk⟩ := hb",,
+even_add_even/modular/1,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+⊢ Even (a + b)",P1_definition,definition,def_unfold_hb,Що саме означає «b парне»? Розкрий означення в умові hb.,unfold Hints.Even at hb,,
+even_add_even/modular/1,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+⊢ Even (a + b)",P1_definition,definition,mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+even_add_even/modular/1,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+⊢ Even (a + b)",P2_def_mod,"definition, modular",def_obtain_ha,"Умова ha каже, що a = k + k для деякого цілого k. Дістань це k з умови.","obtain ⟨k, hk⟩ := ha",,
+even_add_even/modular/1,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+⊢ Even (a + b)",P2_def_mod,"definition, modular",def_unfold_ha,Що саме означає «a парне»? Розкрий означення в умові ha.,unfold Hints.Even at ha,,
+even_add_even/modular/1,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+⊢ Even (a + b)",P2_def_mod,"definition, modular",mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 0 := by omega,,
+even_add_even/modular/1,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+⊢ Even (a + b)",P2_def_mod,"definition, modular",auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+even_add_even/modular/1,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+⊢ Even (a + b)",P2_def_mod,"definition, modular",def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+even_add_even/modular/1,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+⊢ Even (a + b)",P2_def_mod,"definition, modular",def_obtain_hb,"Умова hb каже, що b = k + k для деякого цілого k. Дістань це k з умови.","obtain ⟨k, hk⟩ := hb",,
+even_add_even/modular/1,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+⊢ Even (a + b)",P2_def_mod,"definition, modular",def_unfold_hb,Що саме означає «b парне»? Розкрий означення в умові hb.,unfold Hints.Even at hb,,
+even_add_even/modular/1,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+⊢ Even (a + b)",P2_def_mod,"definition, modular",mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+even_add_even/modular/1,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+⊢ Even (a + b)",P3_all,"definition, modular, automation",def_obtain_ha,"Умова ha каже, що a = k + k для деякого цілого k. Дістань це k з умови.","obtain ⟨k, hk⟩ := ha",,
+even_add_even/modular/1,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+⊢ Even (a + b)",P3_all,"definition, modular, automation",def_unfold_ha,Що саме означає «a парне»? Розкрий означення в умові ha.,unfold Hints.Even at ha,,
+even_add_even/modular/1,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+⊢ Even (a + b)",P3_all,"definition, modular, automation",mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 0 := by omega,,
+even_add_even/modular/1,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+⊢ Even (a + b)",P3_all,"definition, modular, automation",auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+even_add_even/modular/1,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+⊢ Even (a + b)",P3_all,"definition, modular, automation",def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+even_add_even/modular/1,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+⊢ Even (a + b)",P3_all,"definition, modular, automation",def_obtain_hb,"Умова hb каже, що b = k + k для деякого цілого k. Дістань це k з умови.","obtain ⟨k, hk⟩ := hb",,
+even_add_even/modular/1,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+⊢ Even (a + b)",P3_all,"definition, modular, automation",def_unfold_hb,Що саме означає «b парне»? Розкрий означення в умові hb.,unfold Hints.Even at hb,,
+even_add_even/modular/1,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+⊢ Even (a + b)",P3_all,"definition, modular, automation",mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+even_add_even/modular/2,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+hb2 : b % 2 = 0
+⊢ Even (a + b)",P0_novice,—,def_obtain_hb,"Умова hb каже, що b = k + k для деякого цілого k. Дістань це k з умови.","obtain ⟨k, hk⟩ := hb",,
+even_add_even/modular/2,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+hb2 : b % 2 = 0
+⊢ Even (a + b)",P0_novice,—,def_unfold_ha,Що саме означає «a парне»? Розкрий означення в умові ha.,unfold Hints.Even at ha,,
+even_add_even/modular/2,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+hb2 : b % 2 = 0
+⊢ Even (a + b)",P0_novice,—,def_unfold_hb,Що саме означає «b парне»? Розкрий означення в умові hb.,unfold Hints.Even at hb,,
+even_add_even/modular/2,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+hb2 : b % 2 = 0
+⊢ Even (a + b)",P0_novice,—,auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+even_add_even/modular/2,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+hb2 : b % 2 = 0
+⊢ Even (a + b)",P0_novice,—,def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+even_add_even/modular/2,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+hb2 : b % 2 = 0
+⊢ Even (a + b)",P0_novice,—,mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+even_add_even/modular/2,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+hb2 : b % 2 = 0
+⊢ Even (a + b)",P0_novice,—,def_obtain_ha,"Умова ha каже, що a = k + k для деякого цілого k. Дістань це k з умови.","obtain ⟨k, hk⟩ := ha",,
+even_add_even/modular/2,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+hb2 : b % 2 = 0
+⊢ Even (a + b)",P1_definition,definition,def_obtain_hb,"Умова hb каже, що b = k + k для деякого цілого k. Дістань це k з умови.","obtain ⟨k, hk⟩ := hb",,
+even_add_even/modular/2,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+hb2 : b % 2 = 0
+⊢ Even (a + b)",P1_definition,definition,def_unfold_ha,Що саме означає «a парне»? Розкрий означення в умові ha.,unfold Hints.Even at ha,,
+even_add_even/modular/2,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+hb2 : b % 2 = 0
+⊢ Even (a + b)",P1_definition,definition,def_unfold_hb,Що саме означає «b парне»? Розкрий означення в умові hb.,unfold Hints.Even at hb,,
+even_add_even/modular/2,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+hb2 : b % 2 = 0
+⊢ Even (a + b)",P1_definition,definition,auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+even_add_even/modular/2,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+hb2 : b % 2 = 0
+⊢ Even (a + b)",P1_definition,definition,def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+even_add_even/modular/2,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+hb2 : b % 2 = 0
+⊢ Even (a + b)",P1_definition,definition,mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+even_add_even/modular/2,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+hb2 : b % 2 = 0
+⊢ Even (a + b)",P1_definition,definition,def_obtain_ha,"Умова ha каже, що a = k + k для деякого цілого k. Дістань це k з умови.","obtain ⟨k, hk⟩ := ha",,
+even_add_even/modular/2,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+hb2 : b % 2 = 0
+⊢ Even (a + b)",P2_def_mod,"definition, modular",def_obtain_hb,"Умова hb каже, що b = k + k для деякого цілого k. Дістань це k з умови.","obtain ⟨k, hk⟩ := hb",,
+even_add_even/modular/2,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+hb2 : b % 2 = 0
+⊢ Even (a + b)",P2_def_mod,"definition, modular",def_unfold_ha,Що саме означає «a парне»? Розкрий означення в умові ha.,unfold Hints.Even at ha,,
+even_add_even/modular/2,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+hb2 : b % 2 = 0
+⊢ Even (a + b)",P2_def_mod,"definition, modular",def_unfold_hb,Що саме означає «b парне»? Розкрий означення в умові hb.,unfold Hints.Even at hb,,
+even_add_even/modular/2,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+hb2 : b % 2 = 0
+⊢ Even (a + b)",P2_def_mod,"definition, modular",auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+even_add_even/modular/2,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+hb2 : b % 2 = 0
+⊢ Even (a + b)",P2_def_mod,"definition, modular",def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+even_add_even/modular/2,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+hb2 : b % 2 = 0
+⊢ Even (a + b)",P2_def_mod,"definition, modular",mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+even_add_even/modular/2,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+hb2 : b % 2 = 0
+⊢ Even (a + b)",P2_def_mod,"definition, modular",def_obtain_ha,"Умова ha каже, що a = k + k для деякого цілого k. Дістань це k з умови.","obtain ⟨k, hk⟩ := ha",,
+even_add_even/modular/2,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+hb2 : b % 2 = 0
+⊢ Even (a + b)",P3_all,"definition, modular, automation",def_obtain_hb,"Умова hb каже, що b = k + k для деякого цілого k. Дістань це k з умови.","obtain ⟨k, hk⟩ := hb",,
+even_add_even/modular/2,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+hb2 : b % 2 = 0
+⊢ Even (a + b)",P3_all,"definition, modular, automation",def_unfold_ha,Що саме означає «a парне»? Розкрий означення в умові ha.,unfold Hints.Even at ha,,
+even_add_even/modular/2,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+hb2 : b % 2 = 0
+⊢ Even (a + b)",P3_all,"definition, modular, automation",def_unfold_hb,Що саме означає «b парне»? Розкрий означення в умові hb.,unfold Hints.Even at hb,,
+even_add_even/modular/2,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+hb2 : b % 2 = 0
+⊢ Even (a + b)",P3_all,"definition, modular, automation",auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b) / 2, а решту перевірить omega.","exact ⟨(a + b) / 2, by omega⟩",,
+even_add_even/modular/2,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+hb2 : b % 2 = 0
+⊢ Even (a + b)",P3_all,"definition, modular, automation",def_witness,"Треба довести, що a + b парне, тобто знайти r, для якого a + b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+even_add_even/modular/2,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+hb2 : b % 2 = 0
+⊢ Even (a + b)",P3_all,"definition, modular, automation",mod_witness,Остачі вже відомі. Візьми r = (a + b) / 2 — тоді залишиться лише перевірити рівність a + b = r + r.,"refine ⟨(a + b) / 2, ?_⟩",,
+even_add_even/modular/2,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+hb2 : b % 2 = 0
+⊢ Even (a + b)",P3_all,"definition, modular, automation",def_obtain_ha,"Умова ha каже, що a = k + k для деякого цілого k. Дістань це k з умови.","obtain ⟨k, hk⟩ := ha",,
+even_add_even/modular/3,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+hb2 : b % 2 = 0
+⊢ a + b = (a + b) / 2 + (a + b) / 2",P0_novice,—,finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+even_add_even/modular/3,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+hb2 : b % 2 = 0
+⊢ a + b = (a + b) / 2 + (a + b) / 2",P1_definition,definition,finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+even_add_even/modular/3,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+hb2 : b % 2 = 0
+⊢ a + b = (a + b) / 2 + (a + b) / 2",P2_def_mod,"definition, modular",finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+even_add_even/modular/3,"a b : Int
+ha : Even a
+hb : Even b
+ha2 : a % 2 = 0
+hb2 : b % 2 = 0
+⊢ a + b = (a + b) / 2 + (a + b) / 2",P3_all,"definition, modular, automation",finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+odd_add_even/start,"a b : Int
+ha : Odd a
+hb : Even b
+⊢ Odd (a + b)",P0_novice,—,def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+odd_add_even/start,"a b : Int
+ha : Odd a
+hb : Even b
+⊢ Odd (a + b)",P0_novice,—,mod_witness,Остачі вже відомі. Візьми r = (a + b - 1) / 2 — тоді залишиться лише перевірити рівність a + b = 2·r + 1.,"refine ⟨(a + b - 1) / 2, ?_⟩",,
+odd_add_even/start,"a b : Int
+ha : Odd a
+hb : Even b
+⊢ Odd (a + b)",P0_novice,—,auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b - 1) / 2, а решту перевірить omega.","exact ⟨(a + b - 1) / 2, by omega⟩",,
+odd_add_even/start,"a b : Int
+ha : Odd a
+hb : Even b
+⊢ Odd (a + b)",P0_novice,—,mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 0 := by omega,,
+odd_add_even/start,"a b : Int
+ha : Odd a
+hb : Even b
+⊢ Odd (a + b)",P0_novice,—,def_unfold_hb,Що саме означає «b парне»? Розкрий означення в умові hb.,unfold Hints.Even at hb,,
+odd_add_even/start,"a b : Int
+ha : Odd a
+hb : Even b
+⊢ Odd (a + b)",P0_novice,—,def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+odd_add_even/start,"a b : Int
+ha : Odd a
+hb : Even b
+⊢ Odd (a + b)",P0_novice,—,def_obtain_hb,"Умова hb каже, що b = k + k для деякого цілого k. Дістань це k з умови.","obtain ⟨k, hk⟩ := hb",,
+odd_add_even/start,"a b : Int
+ha : Odd a
+hb : Even b
+⊢ Odd (a + b)",P0_novice,—,def_witness,"Треба довести, що a + b непарне, тобто знайти r, для якого a + b = 2·r + 1. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_even/start,"a b : Int
+ha : Odd a
+hb : Even b
+⊢ Odd (a + b)",P0_novice,—,mod_ha,Яку остачу дає a при діленні на 2? Запиши це як окремий факт.,have ha2 : (a) % 2 = 1 := by omega,,
+odd_add_even/start,"a b : Int
+ha : Odd a
+hb : Even b
+⊢ Odd (a + b)",P1_definition,definition,def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+odd_add_even/start,"a b : Int
+ha : Odd a
+hb : Even b
+⊢ Odd (a + b)",P1_definition,definition,mod_witness,Остачі вже відомі. Візьми r = (a + b - 1) / 2 — тоді залишиться лише перевірити рівність a + b = 2·r + 1.,"refine ⟨(a + b - 1) / 2, ?_⟩",,
+odd_add_even/start,"a b : Int
+ha : Odd a
+hb : Even b
+⊢ Odd (a + b)",P1_definition,definition,auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b - 1) / 2, а решту перевірить omega.","exact ⟨(a + b - 1) / 2, by omega⟩",,
+odd_add_even/start,"a b : Int
+ha : Odd a
+hb : Even b
+⊢ Odd (a + b)",P1_definition,definition,mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 0 := by omega,,
+odd_add_even/start,"a b : Int
+ha : Odd a
+hb : Even b
+⊢ Odd (a + b)",P1_definition,definition,def_unfold_hb,Що саме означає «b парне»? Розкрий означення в умові hb.,unfold Hints.Even at hb,,
+odd_add_even/start,"a b : Int
+ha : Odd a
+hb : Even b
+⊢ Odd (a + b)",P1_definition,definition,def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+odd_add_even/start,"a b : Int
+ha : Odd a
+hb : Even b
+⊢ Odd (a + b)",P1_definition,definition,def_obtain_hb,"Умова hb каже, що b = k + k для деякого цілого k. Дістань це k з умови.","obtain ⟨k, hk⟩ := hb",,
+odd_add_even/start,"a b : Int
+ha : Odd a
+hb : Even b
+⊢ Odd (a + b)",P1_definition,definition,def_witness,"Треба довести, що a + b непарне, тобто знайти r, для якого a + b = 2·r + 1. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_even/start,"a b : Int
+ha : Odd a
+hb : Even b
+⊢ Odd (a + b)",P1_definition,definition,mod_ha,Яку остачу дає a при діленні на 2? Запиши це як окремий факт.,have ha2 : (a) % 2 = 1 := by omega,,
+odd_add_even/start,"a b : Int
+ha : Odd a
+hb : Even b
+⊢ Odd (a + b)",P2_def_mod,"definition, modular",def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+odd_add_even/start,"a b : Int
+ha : Odd a
+hb : Even b
+⊢ Odd (a + b)",P2_def_mod,"definition, modular",mod_witness,Остачі вже відомі. Візьми r = (a + b - 1) / 2 — тоді залишиться лише перевірити рівність a + b = 2·r + 1.,"refine ⟨(a + b - 1) / 2, ?_⟩",,
+odd_add_even/start,"a b : Int
+ha : Odd a
+hb : Even b
+⊢ Odd (a + b)",P2_def_mod,"definition, modular",auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b - 1) / 2, а решту перевірить omega.","exact ⟨(a + b - 1) / 2, by omega⟩",,
+odd_add_even/start,"a b : Int
+ha : Odd a
+hb : Even b
+⊢ Odd (a + b)",P2_def_mod,"definition, modular",mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 0 := by omega,,
+odd_add_even/start,"a b : Int
+ha : Odd a
+hb : Even b
+⊢ Odd (a + b)",P2_def_mod,"definition, modular",def_unfold_hb,Що саме означає «b парне»? Розкрий означення в умові hb.,unfold Hints.Even at hb,,
+odd_add_even/start,"a b : Int
+ha : Odd a
+hb : Even b
+⊢ Odd (a + b)",P2_def_mod,"definition, modular",def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+odd_add_even/start,"a b : Int
+ha : Odd a
+hb : Even b
+⊢ Odd (a + b)",P2_def_mod,"definition, modular",def_obtain_hb,"Умова hb каже, що b = k + k для деякого цілого k. Дістань це k з умови.","obtain ⟨k, hk⟩ := hb",,
+odd_add_even/start,"a b : Int
+ha : Odd a
+hb : Even b
+⊢ Odd (a + b)",P2_def_mod,"definition, modular",def_witness,"Треба довести, що a + b непарне, тобто знайти r, для якого a + b = 2·r + 1. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_even/start,"a b : Int
+ha : Odd a
+hb : Even b
+⊢ Odd (a + b)",P2_def_mod,"definition, modular",mod_ha,Яку остачу дає a при діленні на 2? Запиши це як окремий факт.,have ha2 : (a) % 2 = 1 := by omega,,
+odd_add_even/start,"a b : Int
+ha : Odd a
+hb : Even b
+⊢ Odd (a + b)",P3_all,"definition, modular, automation",def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+odd_add_even/start,"a b : Int
+ha : Odd a
+hb : Even b
+⊢ Odd (a + b)",P3_all,"definition, modular, automation",mod_witness,Остачі вже відомі. Візьми r = (a + b - 1) / 2 — тоді залишиться лише перевірити рівність a + b = 2·r + 1.,"refine ⟨(a + b - 1) / 2, ?_⟩",,
+odd_add_even/start,"a b : Int
+ha : Odd a
+hb : Even b
+⊢ Odd (a + b)",P3_all,"definition, modular, automation",auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b - 1) / 2, а решту перевірить omega.","exact ⟨(a + b - 1) / 2, by omega⟩",,
+odd_add_even/start,"a b : Int
+ha : Odd a
+hb : Even b
+⊢ Odd (a + b)",P3_all,"definition, modular, automation",mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 0 := by omega,,
+odd_add_even/start,"a b : Int
+ha : Odd a
+hb : Even b
+⊢ Odd (a + b)",P3_all,"definition, modular, automation",def_unfold_hb,Що саме означає «b парне»? Розкрий означення в умові hb.,unfold Hints.Even at hb,,
+odd_add_even/start,"a b : Int
+ha : Odd a
+hb : Even b
+⊢ Odd (a + b)",P3_all,"definition, modular, automation",def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+odd_add_even/start,"a b : Int
+ha : Odd a
+hb : Even b
+⊢ Odd (a + b)",P3_all,"definition, modular, automation",def_obtain_hb,"Умова hb каже, що b = k + k для деякого цілого k. Дістань це k з умови.","obtain ⟨k, hk⟩ := hb",,
+odd_add_even/start,"a b : Int
+ha : Odd a
+hb : Even b
+⊢ Odd (a + b)",P3_all,"definition, modular, automation",def_witness,"Треба довести, що a + b непарне, тобто знайти r, для якого a + b = 2·r + 1. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_even/start,"a b : Int
+ha : Odd a
+hb : Even b
+⊢ Odd (a + b)",P3_all,"definition, modular, automation",mod_ha,Яку остачу дає a при діленні на 2? Запиши це як окремий факт.,have ha2 : (a) % 2 = 1 := by omega,,
+odd_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = 2 * k + 1
+⊢ Odd (a + b)",P0_novice,—,auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b - 1) / 2, а решту перевірить omega.","exact ⟨(a + b - 1) / 2, by omega⟩",,
+odd_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = 2 * k + 1
+⊢ Odd (a + b)",P0_novice,—,mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 0 := by omega,,
+odd_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = 2 * k + 1
+⊢ Odd (a + b)",P0_novice,—,def_witness,"Треба довести, що a + b непарне, тобто знайти r, для якого a + b = 2·r + 1. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = 2 * k + 1
+⊢ Odd (a + b)",P0_novice,—,def_unfold_hb,Що саме означає «b парне»? Розкрий означення в умові hb.,unfold Hints.Even at hb,,
+odd_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = 2 * k + 1
+⊢ Odd (a + b)",P0_novice,—,def_obtain_hb,"Умова hb каже, що b = m + m для деякого цілого m. Дістань це m з умови.","obtain ⟨m, hm⟩ := hb",,
+odd_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = 2 * k + 1
+⊢ Odd (a + b)",P0_novice,—,mod_witness,Остачі вже відомі. Візьми r = (a + b - 1) / 2 — тоді залишиться лише перевірити рівність a + b = 2·r + 1.,"refine ⟨(a + b - 1) / 2, ?_⟩",,
+odd_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = 2 * k + 1
+⊢ Odd (a + b)",P1_definition,definition,auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b - 1) / 2, а решту перевірить omega.","exact ⟨(a + b - 1) / 2, by omega⟩",,
+odd_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = 2 * k + 1
+⊢ Odd (a + b)",P1_definition,definition,mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 0 := by omega,,
+odd_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = 2 * k + 1
+⊢ Odd (a + b)",P1_definition,definition,def_witness,"Треба довести, що a + b непарне, тобто знайти r, для якого a + b = 2·r + 1. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = 2 * k + 1
+⊢ Odd (a + b)",P1_definition,definition,def_unfold_hb,Що саме означає «b парне»? Розкрий означення в умові hb.,unfold Hints.Even at hb,,
+odd_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = 2 * k + 1
+⊢ Odd (a + b)",P1_definition,definition,def_obtain_hb,"Умова hb каже, що b = m + m для деякого цілого m. Дістань це m з умови.","obtain ⟨m, hm⟩ := hb",,
+odd_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = 2 * k + 1
+⊢ Odd (a + b)",P1_definition,definition,mod_witness,Остачі вже відомі. Візьми r = (a + b - 1) / 2 — тоді залишиться лише перевірити рівність a + b = 2·r + 1.,"refine ⟨(a + b - 1) / 2, ?_⟩",,
+odd_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = 2 * k + 1
+⊢ Odd (a + b)",P2_def_mod,"definition, modular",auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b - 1) / 2, а решту перевірить omega.","exact ⟨(a + b - 1) / 2, by omega⟩",,
+odd_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = 2 * k + 1
+⊢ Odd (a + b)",P2_def_mod,"definition, modular",mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 0 := by omega,,
+odd_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = 2 * k + 1
+⊢ Odd (a + b)",P2_def_mod,"definition, modular",def_witness,"Треба довести, що a + b непарне, тобто знайти r, для якого a + b = 2·r + 1. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = 2 * k + 1
+⊢ Odd (a + b)",P2_def_mod,"definition, modular",def_unfold_hb,Що саме означає «b парне»? Розкрий означення в умові hb.,unfold Hints.Even at hb,,
+odd_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = 2 * k + 1
+⊢ Odd (a + b)",P2_def_mod,"definition, modular",def_obtain_hb,"Умова hb каже, що b = m + m для деякого цілого m. Дістань це m з умови.","obtain ⟨m, hm⟩ := hb",,
+odd_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = 2 * k + 1
+⊢ Odd (a + b)",P2_def_mod,"definition, modular",mod_witness,Остачі вже відомі. Візьми r = (a + b - 1) / 2 — тоді залишиться лише перевірити рівність a + b = 2·r + 1.,"refine ⟨(a + b - 1) / 2, ?_⟩",,
+odd_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = 2 * k + 1
+⊢ Odd (a + b)",P3_all,"definition, modular, automation",auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b - 1) / 2, а решту перевірить omega.","exact ⟨(a + b - 1) / 2, by omega⟩",,
+odd_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = 2 * k + 1
+⊢ Odd (a + b)",P3_all,"definition, modular, automation",mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 0 := by omega,,
+odd_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = 2 * k + 1
+⊢ Odd (a + b)",P3_all,"definition, modular, automation",def_witness,"Треба довести, що a + b непарне, тобто знайти r, для якого a + b = 2·r + 1. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = 2 * k + 1
+⊢ Odd (a + b)",P3_all,"definition, modular, automation",def_unfold_hb,Що саме означає «b парне»? Розкрий означення в умові hb.,unfold Hints.Even at hb,,
+odd_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = 2 * k + 1
+⊢ Odd (a + b)",P3_all,"definition, modular, automation",def_obtain_hb,"Умова hb каже, що b = m + m для деякого цілого m. Дістань це m з умови.","obtain ⟨m, hm⟩ := hb",,
+odd_add_even/definition/1,"a b : Int
+hb : Even b
+k : Int
+hk : a = 2 * k + 1
+⊢ Odd (a + b)",P3_all,"definition, modular, automation",mod_witness,Остачі вже відомі. Візьми r = (a + b - 1) / 2 — тоді залишиться лише перевірити рівність a + b = 2·r + 1.,"refine ⟨(a + b - 1) / 2, ?_⟩",,
+odd_add_even/definition/2,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = m + m
+⊢ Odd (a + b)",P0_novice,—,def_witness,"Треба довести, що a + b непарне, тобто знайти r, для якого a + b = 2·r + 1. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_even/definition/2,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = m + m
+⊢ Odd (a + b)",P0_novice,—,auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b - 1) / 2, а решту перевірить omega.","exact ⟨(a + b - 1) / 2, by omega⟩",,
+odd_add_even/definition/2,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = m + m
+⊢ Odd (a + b)",P0_novice,—,mod_witness,Остачі вже відомі. Візьми r = (a + b - 1) / 2 — тоді залишиться лише перевірити рівність a + b = 2·r + 1.,"refine ⟨(a + b - 1) / 2, ?_⟩",,
+odd_add_even/definition/2,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = m + m
+⊢ Odd (a + b)",P1_definition,definition,def_witness,"Треба довести, що a + b непарне, тобто знайти r, для якого a + b = 2·r + 1. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_even/definition/2,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = m + m
+⊢ Odd (a + b)",P1_definition,definition,auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b - 1) / 2, а решту перевірить omega.","exact ⟨(a + b - 1) / 2, by omega⟩",,
+odd_add_even/definition/2,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = m + m
+⊢ Odd (a + b)",P1_definition,definition,mod_witness,Остачі вже відомі. Візьми r = (a + b - 1) / 2 — тоді залишиться лише перевірити рівність a + b = 2·r + 1.,"refine ⟨(a + b - 1) / 2, ?_⟩",,
+odd_add_even/definition/2,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = m + m
+⊢ Odd (a + b)",P2_def_mod,"definition, modular",def_witness,"Треба довести, що a + b непарне, тобто знайти r, для якого a + b = 2·r + 1. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_even/definition/2,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = m + m
+⊢ Odd (a + b)",P2_def_mod,"definition, modular",auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b - 1) / 2, а решту перевірить omega.","exact ⟨(a + b - 1) / 2, by omega⟩",,
+odd_add_even/definition/2,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = m + m
+⊢ Odd (a + b)",P2_def_mod,"definition, modular",mod_witness,Остачі вже відомі. Візьми r = (a + b - 1) / 2 — тоді залишиться лише перевірити рівність a + b = 2·r + 1.,"refine ⟨(a + b - 1) / 2, ?_⟩",,
+odd_add_even/definition/2,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = m + m
+⊢ Odd (a + b)",P3_all,"definition, modular, automation",def_witness,"Треба довести, що a + b непарне, тобто знайти r, для якого a + b = 2·r + 1. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_even/definition/2,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = m + m
+⊢ Odd (a + b)",P3_all,"definition, modular, automation",auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b - 1) / 2, а решту перевірить omega.","exact ⟨(a + b - 1) / 2, by omega⟩",,
+odd_add_even/definition/2,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = m + m
+⊢ Odd (a + b)",P3_all,"definition, modular, automation",mod_witness,Остачі вже відомі. Візьми r = (a + b - 1) / 2 — тоді залишиться лише перевірити рівність a + b = 2·r + 1.,"refine ⟨(a + b - 1) / 2, ?_⟩",,
+odd_add_even/definition/3,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = m + m
+⊢ a + b = 2 * (k + m) + 1",P0_novice,—,finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+odd_add_even/definition/3,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = m + m
+⊢ a + b = 2 * (k + m) + 1",P1_definition,definition,finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+odd_add_even/definition/3,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = m + m
+⊢ a + b = 2 * (k + m) + 1",P2_def_mod,"definition, modular",finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+odd_add_even/definition/3,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = m + m
+⊢ a + b = 2 * (k + m) + 1",P3_all,"definition, modular, automation",finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+odd_add_even/modular/1,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+⊢ Odd (a + b)",P0_novice,—,def_unfold_hb,Що саме означає «b парне»? Розкрий означення в умові hb.,unfold Hints.Even at hb,,
+odd_add_even/modular/1,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+⊢ Odd (a + b)",P0_novice,—,mod_witness,Остачі вже відомі. Візьми r = (a + b - 1) / 2 — тоді залишиться лише перевірити рівність a + b = 2·r + 1.,"refine ⟨(a + b - 1) / 2, ?_⟩",,
+odd_add_even/modular/1,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+⊢ Odd (a + b)",P0_novice,—,def_obtain_hb,"Умова hb каже, що b = k + k для деякого цілого k. Дістань це k з умови.","obtain ⟨k, hk⟩ := hb",,
+odd_add_even/modular/1,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+⊢ Odd (a + b)",P0_novice,—,mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 0 := by omega,,
+odd_add_even/modular/1,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+⊢ Odd (a + b)",P0_novice,—,auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b - 1) / 2, а решту перевірить omega.","exact ⟨(a + b - 1) / 2, by omega⟩",,
+odd_add_even/modular/1,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+⊢ Odd (a + b)",P0_novice,—,def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+odd_add_even/modular/1,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+⊢ Odd (a + b)",P0_novice,—,def_witness,"Треба довести, що a + b непарне, тобто знайти r, для якого a + b = 2·r + 1. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_even/modular/1,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+⊢ Odd (a + b)",P0_novice,—,def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+odd_add_even/modular/1,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+⊢ Odd (a + b)",P1_definition,definition,def_unfold_hb,Що саме означає «b парне»? Розкрий означення в умові hb.,unfold Hints.Even at hb,,
+odd_add_even/modular/1,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+⊢ Odd (a + b)",P1_definition,definition,mod_witness,Остачі вже відомі. Візьми r = (a + b - 1) / 2 — тоді залишиться лише перевірити рівність a + b = 2·r + 1.,"refine ⟨(a + b - 1) / 2, ?_⟩",,
+odd_add_even/modular/1,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+⊢ Odd (a + b)",P1_definition,definition,def_obtain_hb,"Умова hb каже, що b = k + k для деякого цілого k. Дістань це k з умови.","obtain ⟨k, hk⟩ := hb",,
+odd_add_even/modular/1,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+⊢ Odd (a + b)",P1_definition,definition,mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 0 := by omega,,
+odd_add_even/modular/1,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+⊢ Odd (a + b)",P1_definition,definition,auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b - 1) / 2, а решту перевірить omega.","exact ⟨(a + b - 1) / 2, by omega⟩",,
+odd_add_even/modular/1,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+⊢ Odd (a + b)",P1_definition,definition,def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+odd_add_even/modular/1,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+⊢ Odd (a + b)",P1_definition,definition,def_witness,"Треба довести, що a + b непарне, тобто знайти r, для якого a + b = 2·r + 1. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_even/modular/1,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+⊢ Odd (a + b)",P1_definition,definition,def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+odd_add_even/modular/1,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+⊢ Odd (a + b)",P2_def_mod,"definition, modular",def_unfold_hb,Що саме означає «b парне»? Розкрий означення в умові hb.,unfold Hints.Even at hb,,
+odd_add_even/modular/1,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+⊢ Odd (a + b)",P2_def_mod,"definition, modular",mod_witness,Остачі вже відомі. Візьми r = (a + b - 1) / 2 — тоді залишиться лише перевірити рівність a + b = 2·r + 1.,"refine ⟨(a + b - 1) / 2, ?_⟩",,
+odd_add_even/modular/1,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+⊢ Odd (a + b)",P2_def_mod,"definition, modular",def_obtain_hb,"Умова hb каже, що b = k + k для деякого цілого k. Дістань це k з умови.","obtain ⟨k, hk⟩ := hb",,
+odd_add_even/modular/1,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+⊢ Odd (a + b)",P2_def_mod,"definition, modular",mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 0 := by omega,,
+odd_add_even/modular/1,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+⊢ Odd (a + b)",P2_def_mod,"definition, modular",auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b - 1) / 2, а решту перевірить omega.","exact ⟨(a + b - 1) / 2, by omega⟩",,
+odd_add_even/modular/1,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+⊢ Odd (a + b)",P2_def_mod,"definition, modular",def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+odd_add_even/modular/1,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+⊢ Odd (a + b)",P2_def_mod,"definition, modular",def_witness,"Треба довести, що a + b непарне, тобто знайти r, для якого a + b = 2·r + 1. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_even/modular/1,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+⊢ Odd (a + b)",P2_def_mod,"definition, modular",def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+odd_add_even/modular/1,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+⊢ Odd (a + b)",P3_all,"definition, modular, automation",def_unfold_hb,Що саме означає «b парне»? Розкрий означення в умові hb.,unfold Hints.Even at hb,,
+odd_add_even/modular/1,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+⊢ Odd (a + b)",P3_all,"definition, modular, automation",mod_witness,Остачі вже відомі. Візьми r = (a + b - 1) / 2 — тоді залишиться лише перевірити рівність a + b = 2·r + 1.,"refine ⟨(a + b - 1) / 2, ?_⟩",,
+odd_add_even/modular/1,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+⊢ Odd (a + b)",P3_all,"definition, modular, automation",def_obtain_hb,"Умова hb каже, що b = k + k для деякого цілого k. Дістань це k з умови.","obtain ⟨k, hk⟩ := hb",,
+odd_add_even/modular/1,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+⊢ Odd (a + b)",P3_all,"definition, modular, automation",mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 0 := by omega,,
+odd_add_even/modular/1,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+⊢ Odd (a + b)",P3_all,"definition, modular, automation",auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b - 1) / 2, а решту перевірить omega.","exact ⟨(a + b - 1) / 2, by omega⟩",,
+odd_add_even/modular/1,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+⊢ Odd (a + b)",P3_all,"definition, modular, automation",def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+odd_add_even/modular/1,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+⊢ Odd (a + b)",P3_all,"definition, modular, automation",def_witness,"Треба довести, що a + b непарне, тобто знайти r, для якого a + b = 2·r + 1. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_even/modular/1,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+⊢ Odd (a + b)",P3_all,"definition, modular, automation",def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+odd_add_even/modular/2,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 0
+⊢ Odd (a + b)",P0_novice,—,def_obtain_hb,"Умова hb каже, що b = k + k для деякого цілого k. Дістань це k з умови.","obtain ⟨k, hk⟩ := hb",,
+odd_add_even/modular/2,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 0
+⊢ Odd (a + b)",P0_novice,—,mod_witness,Остачі вже відомі. Візьми r = (a + b - 1) / 2 — тоді залишиться лише перевірити рівність a + b = 2·r + 1.,"refine ⟨(a + b - 1) / 2, ?_⟩",,
+odd_add_even/modular/2,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 0
+⊢ Odd (a + b)",P0_novice,—,def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+odd_add_even/modular/2,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 0
+⊢ Odd (a + b)",P0_novice,—,def_unfold_hb,Що саме означає «b парне»? Розкрий означення в умові hb.,unfold Hints.Even at hb,,
+odd_add_even/modular/2,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 0
+⊢ Odd (a + b)",P0_novice,—,def_witness,"Треба довести, що a + b непарне, тобто знайти r, для якого a + b = 2·r + 1. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_even/modular/2,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 0
+⊢ Odd (a + b)",P0_novice,—,def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+odd_add_even/modular/2,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 0
+⊢ Odd (a + b)",P0_novice,—,auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b - 1) / 2, а решту перевірить omega.","exact ⟨(a + b - 1) / 2, by omega⟩",,
+odd_add_even/modular/2,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 0
+⊢ Odd (a + b)",P1_definition,definition,def_obtain_hb,"Умова hb каже, що b = k + k для деякого цілого k. Дістань це k з умови.","obtain ⟨k, hk⟩ := hb",,
+odd_add_even/modular/2,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 0
+⊢ Odd (a + b)",P1_definition,definition,mod_witness,Остачі вже відомі. Візьми r = (a + b - 1) / 2 — тоді залишиться лише перевірити рівність a + b = 2·r + 1.,"refine ⟨(a + b - 1) / 2, ?_⟩",,
+odd_add_even/modular/2,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 0
+⊢ Odd (a + b)",P1_definition,definition,def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+odd_add_even/modular/2,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 0
+⊢ Odd (a + b)",P1_definition,definition,def_unfold_hb,Що саме означає «b парне»? Розкрий означення в умові hb.,unfold Hints.Even at hb,,
+odd_add_even/modular/2,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 0
+⊢ Odd (a + b)",P1_definition,definition,def_witness,"Треба довести, що a + b непарне, тобто знайти r, для якого a + b = 2·r + 1. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_even/modular/2,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 0
+⊢ Odd (a + b)",P1_definition,definition,def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+odd_add_even/modular/2,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 0
+⊢ Odd (a + b)",P1_definition,definition,auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b - 1) / 2, а решту перевірить omega.","exact ⟨(a + b - 1) / 2, by omega⟩",,
+odd_add_even/modular/2,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 0
+⊢ Odd (a + b)",P2_def_mod,"definition, modular",def_obtain_hb,"Умова hb каже, що b = k + k для деякого цілого k. Дістань це k з умови.","obtain ⟨k, hk⟩ := hb",,
+odd_add_even/modular/2,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 0
+⊢ Odd (a + b)",P2_def_mod,"definition, modular",mod_witness,Остачі вже відомі. Візьми r = (a + b - 1) / 2 — тоді залишиться лише перевірити рівність a + b = 2·r + 1.,"refine ⟨(a + b - 1) / 2, ?_⟩",,
+odd_add_even/modular/2,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 0
+⊢ Odd (a + b)",P2_def_mod,"definition, modular",def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+odd_add_even/modular/2,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 0
+⊢ Odd (a + b)",P2_def_mod,"definition, modular",def_unfold_hb,Що саме означає «b парне»? Розкрий означення в умові hb.,unfold Hints.Even at hb,,
+odd_add_even/modular/2,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 0
+⊢ Odd (a + b)",P2_def_mod,"definition, modular",def_witness,"Треба довести, що a + b непарне, тобто знайти r, для якого a + b = 2·r + 1. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_even/modular/2,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 0
+⊢ Odd (a + b)",P2_def_mod,"definition, modular",def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+odd_add_even/modular/2,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 0
+⊢ Odd (a + b)",P2_def_mod,"definition, modular",auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b - 1) / 2, а решту перевірить omega.","exact ⟨(a + b - 1) / 2, by omega⟩",,
+odd_add_even/modular/2,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 0
+⊢ Odd (a + b)",P3_all,"definition, modular, automation",def_obtain_hb,"Умова hb каже, що b = k + k для деякого цілого k. Дістань це k з умови.","obtain ⟨k, hk⟩ := hb",,
+odd_add_even/modular/2,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 0
+⊢ Odd (a + b)",P3_all,"definition, modular, automation",mod_witness,Остачі вже відомі. Візьми r = (a + b - 1) / 2 — тоді залишиться лише перевірити рівність a + b = 2·r + 1.,"refine ⟨(a + b - 1) / 2, ?_⟩",,
+odd_add_even/modular/2,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 0
+⊢ Odd (a + b)",P3_all,"definition, modular, automation",def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+odd_add_even/modular/2,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 0
+⊢ Odd (a + b)",P3_all,"definition, modular, automation",def_unfold_hb,Що саме означає «b парне»? Розкрий означення в умові hb.,unfold Hints.Even at hb,,
+odd_add_even/modular/2,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 0
+⊢ Odd (a + b)",P3_all,"definition, modular, automation",def_witness,"Треба довести, що a + b непарне, тобто знайти r, для якого a + b = 2·r + 1. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_add_even/modular/2,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 0
+⊢ Odd (a + b)",P3_all,"definition, modular, automation",def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+odd_add_even/modular/2,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 0
+⊢ Odd (a + b)",P3_all,"definition, modular, automation",auto_close,"Цю ціль можна закрити одразу: візьми r = (a + b - 1) / 2, а решту перевірить omega.","exact ⟨(a + b - 1) / 2, by omega⟩",,
+odd_add_even/modular/3,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 0
+⊢ a + b = 2 * ((a + b - 1) / 2) + 1",P0_novice,—,finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+odd_add_even/modular/3,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 0
+⊢ a + b = 2 * ((a + b - 1) / 2) + 1",P1_definition,definition,finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+odd_add_even/modular/3,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 0
+⊢ a + b = 2 * ((a + b - 1) / 2) + 1",P2_def_mod,"definition, modular",finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+odd_add_even/modular/3,"a b : Int
+ha : Odd a
+hb : Even b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 0
+⊢ a + b = 2 * ((a + b - 1) / 2) + 1",P3_all,"definition, modular, automation",finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+odd_sub_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a - b)",P0_novice,—,auto_close,"Цю ціль можна закрити одразу: візьми r = (a - b) / 2, а решту перевірить omega.","exact ⟨(a - b) / 2, by omega⟩",,
+odd_sub_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a - b)",P0_novice,—,mod_witness,Остачі вже відомі. Візьми r = (a - b) / 2 — тоді залишиться лише перевірити рівність a - b = r + r.,"refine ⟨(a - b) / 2, ?_⟩",,
+odd_sub_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a - b)",P0_novice,—,def_obtain_hb,"Умова hb каже, що b = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := hb",,
+odd_sub_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a - b)",P0_novice,—,def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+odd_sub_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a - b)",P0_novice,—,mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 1 := by omega,,
+odd_sub_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a - b)",P0_novice,—,def_witness,"Треба довести, що a - b парне, тобто знайти r, для якого a - b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_sub_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a - b)",P0_novice,—,def_unfold_hb,Що саме означає «b непарне»? Розкрий означення в умові hb.,unfold Hints.Odd at hb,,
+odd_sub_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a - b)",P0_novice,—,mod_ha,Яку остачу дає a при діленні на 2? Запиши це як окремий факт.,have ha2 : (a) % 2 = 1 := by omega,,
+odd_sub_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a - b)",P0_novice,—,def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+odd_sub_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a - b)",P1_definition,definition,auto_close,"Цю ціль можна закрити одразу: візьми r = (a - b) / 2, а решту перевірить omega.","exact ⟨(a - b) / 2, by omega⟩",,
+odd_sub_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a - b)",P1_definition,definition,mod_witness,Остачі вже відомі. Візьми r = (a - b) / 2 — тоді залишиться лише перевірити рівність a - b = r + r.,"refine ⟨(a - b) / 2, ?_⟩",,
+odd_sub_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a - b)",P1_definition,definition,def_obtain_hb,"Умова hb каже, що b = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := hb",,
+odd_sub_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a - b)",P1_definition,definition,def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+odd_sub_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a - b)",P1_definition,definition,mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 1 := by omega,,
+odd_sub_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a - b)",P1_definition,definition,def_witness,"Треба довести, що a - b парне, тобто знайти r, для якого a - b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_sub_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a - b)",P1_definition,definition,def_unfold_hb,Що саме означає «b непарне»? Розкрий означення в умові hb.,unfold Hints.Odd at hb,,
+odd_sub_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a - b)",P1_definition,definition,mod_ha,Яку остачу дає a при діленні на 2? Запиши це як окремий факт.,have ha2 : (a) % 2 = 1 := by omega,,
+odd_sub_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a - b)",P1_definition,definition,def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+odd_sub_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a - b)",P2_def_mod,"definition, modular",auto_close,"Цю ціль можна закрити одразу: візьми r = (a - b) / 2, а решту перевірить omega.","exact ⟨(a - b) / 2, by omega⟩",,
+odd_sub_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a - b)",P2_def_mod,"definition, modular",mod_witness,Остачі вже відомі. Візьми r = (a - b) / 2 — тоді залишиться лише перевірити рівність a - b = r + r.,"refine ⟨(a - b) / 2, ?_⟩",,
+odd_sub_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a - b)",P2_def_mod,"definition, modular",def_obtain_hb,"Умова hb каже, що b = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := hb",,
+odd_sub_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a - b)",P2_def_mod,"definition, modular",def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+odd_sub_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a - b)",P2_def_mod,"definition, modular",mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 1 := by omega,,
+odd_sub_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a - b)",P2_def_mod,"definition, modular",def_witness,"Треба довести, що a - b парне, тобто знайти r, для якого a - b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_sub_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a - b)",P2_def_mod,"definition, modular",def_unfold_hb,Що саме означає «b непарне»? Розкрий означення в умові hb.,unfold Hints.Odd at hb,,
+odd_sub_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a - b)",P2_def_mod,"definition, modular",mod_ha,Яку остачу дає a при діленні на 2? Запиши це як окремий факт.,have ha2 : (a) % 2 = 1 := by omega,,
+odd_sub_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a - b)",P2_def_mod,"definition, modular",def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+odd_sub_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a - b)",P3_all,"definition, modular, automation",auto_close,"Цю ціль можна закрити одразу: візьми r = (a - b) / 2, а решту перевірить omega.","exact ⟨(a - b) / 2, by omega⟩",,
+odd_sub_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a - b)",P3_all,"definition, modular, automation",mod_witness,Остачі вже відомі. Візьми r = (a - b) / 2 — тоді залишиться лише перевірити рівність a - b = r + r.,"refine ⟨(a - b) / 2, ?_⟩",,
+odd_sub_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a - b)",P3_all,"definition, modular, automation",def_obtain_hb,"Умова hb каже, що b = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := hb",,
+odd_sub_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a - b)",P3_all,"definition, modular, automation",def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+odd_sub_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a - b)",P3_all,"definition, modular, automation",mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 1 := by omega,,
+odd_sub_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a - b)",P3_all,"definition, modular, automation",def_witness,"Треба довести, що a - b парне, тобто знайти r, для якого a - b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_sub_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a - b)",P3_all,"definition, modular, automation",def_unfold_hb,Що саме означає «b непарне»? Розкрий означення в умові hb.,unfold Hints.Odd at hb,,
+odd_sub_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a - b)",P3_all,"definition, modular, automation",mod_ha,Яку остачу дає a при діленні на 2? Запиши це як окремий факт.,have ha2 : (a) % 2 = 1 := by omega,,
+odd_sub_odd/start,"a b : Int
+ha : Odd a
+hb : Odd b
+⊢ Even (a - b)",P3_all,"definition, modular, automation",def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+odd_sub_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a - b)",P0_novice,—,auto_close,"Цю ціль можна закрити одразу: візьми r = (a - b) / 2, а решту перевірить omega.","exact ⟨(a - b) / 2, by omega⟩",,
+odd_sub_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a - b)",P0_novice,—,mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 1 := by omega,,
+odd_sub_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a - b)",P0_novice,—,def_obtain_hb,"Умова hb каже, що b = 2·m + 1 для деякого цілого m. Як дістати це m з умови?","obtain ⟨m, hm⟩ := hb",,
+odd_sub_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a - b)",P0_novice,—,def_witness,"Треба довести, що a - b парне, тобто знайти r, для якого a - b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_sub_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a - b)",P0_novice,—,mod_witness,Остачі вже відомі. Візьми r = (a - b) / 2 — тоді залишиться лише перевірити рівність a - b = r + r.,"refine ⟨(a - b) / 2, ?_⟩",,
+odd_sub_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a - b)",P0_novice,—,def_unfold_hb,Що саме означає «b непарне»? Розкрий означення в умові hb.,unfold Hints.Odd at hb,,
+odd_sub_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a - b)",P1_definition,definition,auto_close,"Цю ціль можна закрити одразу: візьми r = (a - b) / 2, а решту перевірить omega.","exact ⟨(a - b) / 2, by omega⟩",,
+odd_sub_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a - b)",P1_definition,definition,mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 1 := by omega,,
+odd_sub_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a - b)",P1_definition,definition,def_obtain_hb,"Умова hb каже, що b = 2·m + 1 для деякого цілого m. Як дістати це m з умови?","obtain ⟨m, hm⟩ := hb",,
+odd_sub_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a - b)",P1_definition,definition,def_witness,"Треба довести, що a - b парне, тобто знайти r, для якого a - b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_sub_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a - b)",P1_definition,definition,mod_witness,Остачі вже відомі. Візьми r = (a - b) / 2 — тоді залишиться лише перевірити рівність a - b = r + r.,"refine ⟨(a - b) / 2, ?_⟩",,
+odd_sub_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a - b)",P1_definition,definition,def_unfold_hb,Що саме означає «b непарне»? Розкрий означення в умові hb.,unfold Hints.Odd at hb,,
+odd_sub_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a - b)",P2_def_mod,"definition, modular",auto_close,"Цю ціль можна закрити одразу: візьми r = (a - b) / 2, а решту перевірить omega.","exact ⟨(a - b) / 2, by omega⟩",,
+odd_sub_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a - b)",P2_def_mod,"definition, modular",mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 1 := by omega,,
+odd_sub_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a - b)",P2_def_mod,"definition, modular",def_obtain_hb,"Умова hb каже, що b = 2·m + 1 для деякого цілого m. Як дістати це m з умови?","obtain ⟨m, hm⟩ := hb",,
+odd_sub_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a - b)",P2_def_mod,"definition, modular",def_witness,"Треба довести, що a - b парне, тобто знайти r, для якого a - b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_sub_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a - b)",P2_def_mod,"definition, modular",mod_witness,Остачі вже відомі. Візьми r = (a - b) / 2 — тоді залишиться лише перевірити рівність a - b = r + r.,"refine ⟨(a - b) / 2, ?_⟩",,
+odd_sub_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a - b)",P2_def_mod,"definition, modular",def_unfold_hb,Що саме означає «b непарне»? Розкрий означення в умові hb.,unfold Hints.Odd at hb,,
+odd_sub_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a - b)",P3_all,"definition, modular, automation",auto_close,"Цю ціль можна закрити одразу: візьми r = (a - b) / 2, а решту перевірить omega.","exact ⟨(a - b) / 2, by omega⟩",,
+odd_sub_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a - b)",P3_all,"definition, modular, automation",mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 1 := by omega,,
+odd_sub_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a - b)",P3_all,"definition, modular, automation",def_obtain_hb,"Умова hb каже, що b = 2·m + 1 для деякого цілого m. Як дістати це m з умови?","obtain ⟨m, hm⟩ := hb",,
+odd_sub_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a - b)",P3_all,"definition, modular, automation",def_witness,"Треба довести, що a - b парне, тобто знайти r, для якого a - b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_sub_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a - b)",P3_all,"definition, modular, automation",mod_witness,Остачі вже відомі. Візьми r = (a - b) / 2 — тоді залишиться лише перевірити рівність a - b = r + r.,"refine ⟨(a - b) / 2, ?_⟩",,
+odd_sub_odd/definition/1,"a b : Int
+hb : Odd b
+k : Int
+hk : a = 2 * k + 1
+⊢ Even (a - b)",P3_all,"definition, modular, automation",def_unfold_hb,Що саме означає «b непарне»? Розкрий означення в умові hb.,unfold Hints.Odd at hb,,
+odd_sub_odd/definition/2,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = 2 * m + 1
+⊢ Even (a - b)",P0_novice,—,mod_witness,Остачі вже відомі. Візьми r = (a - b) / 2 — тоді залишиться лише перевірити рівність a - b = r + r.,"refine ⟨(a - b) / 2, ?_⟩",,
+odd_sub_odd/definition/2,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = 2 * m + 1
+⊢ Even (a - b)",P0_novice,—,auto_close,"Цю ціль можна закрити одразу: візьми r = (a - b) / 2, а решту перевірить omega.","exact ⟨(a - b) / 2, by omega⟩",,
+odd_sub_odd/definition/2,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = 2 * m + 1
+⊢ Even (a - b)",P0_novice,—,def_witness,"Треба довести, що a - b парне, тобто знайти r, для якого a - b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_sub_odd/definition/2,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = 2 * m + 1
+⊢ Even (a - b)",P1_definition,definition,mod_witness,Остачі вже відомі. Візьми r = (a - b) / 2 — тоді залишиться лише перевірити рівність a - b = r + r.,"refine ⟨(a - b) / 2, ?_⟩",,
+odd_sub_odd/definition/2,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = 2 * m + 1
+⊢ Even (a - b)",P1_definition,definition,auto_close,"Цю ціль можна закрити одразу: візьми r = (a - b) / 2, а решту перевірить omega.","exact ⟨(a - b) / 2, by omega⟩",,
+odd_sub_odd/definition/2,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = 2 * m + 1
+⊢ Even (a - b)",P1_definition,definition,def_witness,"Треба довести, що a - b парне, тобто знайти r, для якого a - b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_sub_odd/definition/2,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = 2 * m + 1
+⊢ Even (a - b)",P2_def_mod,"definition, modular",mod_witness,Остачі вже відомі. Візьми r = (a - b) / 2 — тоді залишиться лише перевірити рівність a - b = r + r.,"refine ⟨(a - b) / 2, ?_⟩",,
+odd_sub_odd/definition/2,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = 2 * m + 1
+⊢ Even (a - b)",P2_def_mod,"definition, modular",auto_close,"Цю ціль можна закрити одразу: візьми r = (a - b) / 2, а решту перевірить omega.","exact ⟨(a - b) / 2, by omega⟩",,
+odd_sub_odd/definition/2,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = 2 * m + 1
+⊢ Even (a - b)",P2_def_mod,"definition, modular",def_witness,"Треба довести, що a - b парне, тобто знайти r, для якого a - b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_sub_odd/definition/2,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = 2 * m + 1
+⊢ Even (a - b)",P3_all,"definition, modular, automation",mod_witness,Остачі вже відомі. Візьми r = (a - b) / 2 — тоді залишиться лише перевірити рівність a - b = r + r.,"refine ⟨(a - b) / 2, ?_⟩",,
+odd_sub_odd/definition/2,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = 2 * m + 1
+⊢ Even (a - b)",P3_all,"definition, modular, automation",auto_close,"Цю ціль можна закрити одразу: візьми r = (a - b) / 2, а решту перевірить omega.","exact ⟨(a - b) / 2, by omega⟩",,
+odd_sub_odd/definition/2,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = 2 * m + 1
+⊢ Even (a - b)",P3_all,"definition, modular, automation",def_witness,"Треба довести, що a - b парне, тобто знайти r, для якого a - b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_sub_odd/definition/3,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = 2 * m + 1
+⊢ a - b = k - m + (k - m)",P0_novice,—,finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+odd_sub_odd/definition/3,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = 2 * m + 1
+⊢ a - b = k - m + (k - m)",P1_definition,definition,finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+odd_sub_odd/definition/3,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = 2 * m + 1
+⊢ a - b = k - m + (k - m)",P2_def_mod,"definition, modular",finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+odd_sub_odd/definition/3,"a b k : Int
+hk : a = 2 * k + 1
+m : Int
+hm : b = 2 * m + 1
+⊢ a - b = k - m + (k - m)",P3_all,"definition, modular, automation",finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+odd_sub_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a - b)",P0_novice,—,def_unfold_hb,Що саме означає «b непарне»? Розкрий означення в умові hb.,unfold Hints.Odd at hb,,
+odd_sub_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a - b)",P0_novice,—,mod_witness,Остачі вже відомі. Візьми r = (a - b) / 2 — тоді залишиться лише перевірити рівність a - b = r + r.,"refine ⟨(a - b) / 2, ?_⟩",,
+odd_sub_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a - b)",P0_novice,—,mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 1 := by omega,,
+odd_sub_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a - b)",P0_novice,—,def_obtain_hb,"Умова hb каже, що b = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := hb",,
+odd_sub_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a - b)",P0_novice,—,def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+odd_sub_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a - b)",P0_novice,—,def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+odd_sub_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a - b)",P0_novice,—,auto_close,"Цю ціль можна закрити одразу: візьми r = (a - b) / 2, а решту перевірить omega.","exact ⟨(a - b) / 2, by omega⟩",,
+odd_sub_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a - b)",P0_novice,—,def_witness,"Треба довести, що a - b парне, тобто знайти r, для якого a - b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_sub_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a - b)",P1_definition,definition,def_unfold_hb,Що саме означає «b непарне»? Розкрий означення в умові hb.,unfold Hints.Odd at hb,,
+odd_sub_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a - b)",P1_definition,definition,mod_witness,Остачі вже відомі. Візьми r = (a - b) / 2 — тоді залишиться лише перевірити рівність a - b = r + r.,"refine ⟨(a - b) / 2, ?_⟩",,
+odd_sub_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a - b)",P1_definition,definition,mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 1 := by omega,,
+odd_sub_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a - b)",P1_definition,definition,def_obtain_hb,"Умова hb каже, що b = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := hb",,
+odd_sub_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a - b)",P1_definition,definition,def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+odd_sub_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a - b)",P1_definition,definition,def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+odd_sub_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a - b)",P1_definition,definition,auto_close,"Цю ціль можна закрити одразу: візьми r = (a - b) / 2, а решту перевірить omega.","exact ⟨(a - b) / 2, by omega⟩",,
+odd_sub_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a - b)",P1_definition,definition,def_witness,"Треба довести, що a - b парне, тобто знайти r, для якого a - b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_sub_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a - b)",P2_def_mod,"definition, modular",def_unfold_hb,Що саме означає «b непарне»? Розкрий означення в умові hb.,unfold Hints.Odd at hb,,
+odd_sub_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a - b)",P2_def_mod,"definition, modular",mod_witness,Остачі вже відомі. Візьми r = (a - b) / 2 — тоді залишиться лише перевірити рівність a - b = r + r.,"refine ⟨(a - b) / 2, ?_⟩",,
+odd_sub_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a - b)",P2_def_mod,"definition, modular",mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 1 := by omega,,
+odd_sub_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a - b)",P2_def_mod,"definition, modular",def_obtain_hb,"Умова hb каже, що b = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := hb",,
+odd_sub_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a - b)",P2_def_mod,"definition, modular",def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+odd_sub_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a - b)",P2_def_mod,"definition, modular",def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+odd_sub_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a - b)",P2_def_mod,"definition, modular",auto_close,"Цю ціль можна закрити одразу: візьми r = (a - b) / 2, а решту перевірить omega.","exact ⟨(a - b) / 2, by omega⟩",,
+odd_sub_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a - b)",P2_def_mod,"definition, modular",def_witness,"Треба довести, що a - b парне, тобто знайти r, для якого a - b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_sub_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a - b)",P3_all,"definition, modular, automation",def_unfold_hb,Що саме означає «b непарне»? Розкрий означення в умові hb.,unfold Hints.Odd at hb,,
+odd_sub_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a - b)",P3_all,"definition, modular, automation",mod_witness,Остачі вже відомі. Візьми r = (a - b) / 2 — тоді залишиться лише перевірити рівність a - b = r + r.,"refine ⟨(a - b) / 2, ?_⟩",,
+odd_sub_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a - b)",P3_all,"definition, modular, automation",mod_hb,Яку остачу дає b при діленні на 2? Запиши це як окремий факт.,have hb2 : (b) % 2 = 1 := by omega,,
+odd_sub_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a - b)",P3_all,"definition, modular, automation",def_obtain_hb,"Умова hb каже, що b = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := hb",,
+odd_sub_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a - b)",P3_all,"definition, modular, automation",def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+odd_sub_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a - b)",P3_all,"definition, modular, automation",def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+odd_sub_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a - b)",P3_all,"definition, modular, automation",auto_close,"Цю ціль можна закрити одразу: візьми r = (a - b) / 2, а решту перевірить omega.","exact ⟨(a - b) / 2, by omega⟩",,
+odd_sub_odd/modular/1,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+⊢ Even (a - b)",P3_all,"definition, modular, automation",def_witness,"Треба довести, що a - b парне, тобто знайти r, для якого a - b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_sub_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a - b)",P0_novice,—,def_witness,"Треба довести, що a - b парне, тобто знайти r, для якого a - b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_sub_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a - b)",P0_novice,—,def_unfold_hb,Що саме означає «b непарне»? Розкрий означення в умові hb.,unfold Hints.Odd at hb,,
+odd_sub_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a - b)",P0_novice,—,def_obtain_hb,"Умова hb каже, що b = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := hb",,
+odd_sub_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a - b)",P0_novice,—,mod_witness,Остачі вже відомі. Візьми r = (a - b) / 2 — тоді залишиться лише перевірити рівність a - b = r + r.,"refine ⟨(a - b) / 2, ?_⟩",,
+odd_sub_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a - b)",P0_novice,—,def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+odd_sub_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a - b)",P0_novice,—,auto_close,"Цю ціль можна закрити одразу: візьми r = (a - b) / 2, а решту перевірить omega.","exact ⟨(a - b) / 2, by omega⟩",,
+odd_sub_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a - b)",P0_novice,—,def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+odd_sub_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a - b)",P1_definition,definition,def_witness,"Треба довести, що a - b парне, тобто знайти r, для якого a - b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_sub_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a - b)",P1_definition,definition,def_unfold_hb,Що саме означає «b непарне»? Розкрий означення в умові hb.,unfold Hints.Odd at hb,,
+odd_sub_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a - b)",P1_definition,definition,def_obtain_hb,"Умова hb каже, що b = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := hb",,
+odd_sub_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a - b)",P1_definition,definition,mod_witness,Остачі вже відомі. Візьми r = (a - b) / 2 — тоді залишиться лише перевірити рівність a - b = r + r.,"refine ⟨(a - b) / 2, ?_⟩",,
+odd_sub_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a - b)",P1_definition,definition,def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+odd_sub_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a - b)",P1_definition,definition,auto_close,"Цю ціль можна закрити одразу: візьми r = (a - b) / 2, а решту перевірить omega.","exact ⟨(a - b) / 2, by omega⟩",,
+odd_sub_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a - b)",P1_definition,definition,def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+odd_sub_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a - b)",P2_def_mod,"definition, modular",def_witness,"Треба довести, що a - b парне, тобто знайти r, для якого a - b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_sub_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a - b)",P2_def_mod,"definition, modular",def_unfold_hb,Що саме означає «b непарне»? Розкрий означення в умові hb.,unfold Hints.Odd at hb,,
+odd_sub_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a - b)",P2_def_mod,"definition, modular",def_obtain_hb,"Умова hb каже, що b = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := hb",,
+odd_sub_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a - b)",P2_def_mod,"definition, modular",mod_witness,Остачі вже відомі. Візьми r = (a - b) / 2 — тоді залишиться лише перевірити рівність a - b = r + r.,"refine ⟨(a - b) / 2, ?_⟩",,
+odd_sub_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a - b)",P2_def_mod,"definition, modular",def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+odd_sub_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a - b)",P2_def_mod,"definition, modular",auto_close,"Цю ціль можна закрити одразу: візьми r = (a - b) / 2, а решту перевірить omega.","exact ⟨(a - b) / 2, by omega⟩",,
+odd_sub_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a - b)",P2_def_mod,"definition, modular",def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+odd_sub_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a - b)",P3_all,"definition, modular, automation",def_witness,"Треба довести, що a - b парне, тобто знайти r, для якого a - b = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+odd_sub_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a - b)",P3_all,"definition, modular, automation",def_unfold_hb,Що саме означає «b непарне»? Розкрий означення в умові hb.,unfold Hints.Odd at hb,,
+odd_sub_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a - b)",P3_all,"definition, modular, automation",def_obtain_hb,"Умова hb каже, що b = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := hb",,
+odd_sub_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a - b)",P3_all,"definition, modular, automation",mod_witness,Остачі вже відомі. Візьми r = (a - b) / 2 — тоді залишиться лише перевірити рівність a - b = r + r.,"refine ⟨(a - b) / 2, ?_⟩",,
+odd_sub_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a - b)",P3_all,"definition, modular, automation",def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+odd_sub_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a - b)",P3_all,"definition, modular, automation",auto_close,"Цю ціль можна закрити одразу: візьми r = (a - b) / 2, а решту перевірить omega.","exact ⟨(a - b) / 2, by omega⟩",,
+odd_sub_odd/modular/2,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ Even (a - b)",P3_all,"definition, modular, automation",def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+odd_sub_odd/modular/3,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ a - b = (a - b) / 2 + (a - b) / 2",P0_novice,—,finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+odd_sub_odd/modular/3,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ a - b = (a - b) / 2 + (a - b) / 2",P1_definition,definition,finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+odd_sub_odd/modular/3,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ a - b = (a - b) / 2 + (a - b) / 2",P2_def_mod,"definition, modular",finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+odd_sub_odd/modular/3,"a b : Int
+ha : Odd a
+hb : Odd b
+ha2 : a % 2 = 1
+hb2 : b % 2 = 1
+⊢ a - b = (a - b) / 2 + (a - b) / 2",P3_all,"definition, modular, automation",finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+three_odd_add_one/start,"a : Int
+ha : Odd a
+⊢ Even (3 * a + 1)",P0_novice,—,mod_ha,Яку остачу дає a при діленні на 2? Запиши це як окремий факт.,have ha2 : (a) % 2 = 1 := by omega,,
+three_odd_add_one/start,"a : Int
+ha : Odd a
+⊢ Even (3 * a + 1)",P0_novice,—,auto_close,"Цю ціль можна закрити одразу: візьми r = (3 * a + 1) / 2, а решту перевірить omega.","exact ⟨(3 * a + 1) / 2, by omega⟩",,
+three_odd_add_one/start,"a : Int
+ha : Odd a
+⊢ Even (3 * a + 1)",P0_novice,—,def_witness,"Треба довести, що 3 * a + 1 парне, тобто знайти r, для якого 3 * a + 1 = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+three_odd_add_one/start,"a : Int
+ha : Odd a
+⊢ Even (3 * a + 1)",P0_novice,—,mod_witness,Остачі вже відомі. Візьми r = (3 * a + 1) / 2 — тоді залишиться лише перевірити рівність 3 * a + 1 = r + r.,"refine ⟨(3 * a + 1) / 2, ?_⟩",,
+three_odd_add_one/start,"a : Int
+ha : Odd a
+⊢ Even (3 * a + 1)",P0_novice,—,def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+three_odd_add_one/start,"a : Int
+ha : Odd a
+⊢ Even (3 * a + 1)",P0_novice,—,def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+three_odd_add_one/start,"a : Int
+ha : Odd a
+⊢ Even (3 * a + 1)",P1_definition,definition,mod_ha,Яку остачу дає a при діленні на 2? Запиши це як окремий факт.,have ha2 : (a) % 2 = 1 := by omega,,
+three_odd_add_one/start,"a : Int
+ha : Odd a
+⊢ Even (3 * a + 1)",P1_definition,definition,auto_close,"Цю ціль можна закрити одразу: візьми r = (3 * a + 1) / 2, а решту перевірить omega.","exact ⟨(3 * a + 1) / 2, by omega⟩",,
+three_odd_add_one/start,"a : Int
+ha : Odd a
+⊢ Even (3 * a + 1)",P1_definition,definition,def_witness,"Треба довести, що 3 * a + 1 парне, тобто знайти r, для якого 3 * a + 1 = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+three_odd_add_one/start,"a : Int
+ha : Odd a
+⊢ Even (3 * a + 1)",P1_definition,definition,mod_witness,Остачі вже відомі. Візьми r = (3 * a + 1) / 2 — тоді залишиться лише перевірити рівність 3 * a + 1 = r + r.,"refine ⟨(3 * a + 1) / 2, ?_⟩",,
+three_odd_add_one/start,"a : Int
+ha : Odd a
+⊢ Even (3 * a + 1)",P1_definition,definition,def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+three_odd_add_one/start,"a : Int
+ha : Odd a
+⊢ Even (3 * a + 1)",P1_definition,definition,def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+three_odd_add_one/start,"a : Int
+ha : Odd a
+⊢ Even (3 * a + 1)",P2_def_mod,"definition, modular",mod_ha,Яку остачу дає a при діленні на 2? Запиши це як окремий факт.,have ha2 : (a) % 2 = 1 := by omega,,
+three_odd_add_one/start,"a : Int
+ha : Odd a
+⊢ Even (3 * a + 1)",P2_def_mod,"definition, modular",auto_close,"Цю ціль можна закрити одразу: візьми r = (3 * a + 1) / 2, а решту перевірить omega.","exact ⟨(3 * a + 1) / 2, by omega⟩",,
+three_odd_add_one/start,"a : Int
+ha : Odd a
+⊢ Even (3 * a + 1)",P2_def_mod,"definition, modular",def_witness,"Треба довести, що 3 * a + 1 парне, тобто знайти r, для якого 3 * a + 1 = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+three_odd_add_one/start,"a : Int
+ha : Odd a
+⊢ Even (3 * a + 1)",P2_def_mod,"definition, modular",mod_witness,Остачі вже відомі. Візьми r = (3 * a + 1) / 2 — тоді залишиться лише перевірити рівність 3 * a + 1 = r + r.,"refine ⟨(3 * a + 1) / 2, ?_⟩",,
+three_odd_add_one/start,"a : Int
+ha : Odd a
+⊢ Even (3 * a + 1)",P2_def_mod,"definition, modular",def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+three_odd_add_one/start,"a : Int
+ha : Odd a
+⊢ Even (3 * a + 1)",P2_def_mod,"definition, modular",def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+three_odd_add_one/start,"a : Int
+ha : Odd a
+⊢ Even (3 * a + 1)",P3_all,"definition, modular, automation",mod_ha,Яку остачу дає a при діленні на 2? Запиши це як окремий факт.,have ha2 : (a) % 2 = 1 := by omega,,
+three_odd_add_one/start,"a : Int
+ha : Odd a
+⊢ Even (3 * a + 1)",P3_all,"definition, modular, automation",auto_close,"Цю ціль можна закрити одразу: візьми r = (3 * a + 1) / 2, а решту перевірить omega.","exact ⟨(3 * a + 1) / 2, by omega⟩",,
+three_odd_add_one/start,"a : Int
+ha : Odd a
+⊢ Even (3 * a + 1)",P3_all,"definition, modular, automation",def_witness,"Треба довести, що 3 * a + 1 парне, тобто знайти r, для якого 3 * a + 1 = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+three_odd_add_one/start,"a : Int
+ha : Odd a
+⊢ Even (3 * a + 1)",P3_all,"definition, modular, automation",mod_witness,Остачі вже відомі. Візьми r = (3 * a + 1) / 2 — тоді залишиться лише перевірити рівність 3 * a + 1 = r + r.,"refine ⟨(3 * a + 1) / 2, ?_⟩",,
+three_odd_add_one/start,"a : Int
+ha : Odd a
+⊢ Even (3 * a + 1)",P3_all,"definition, modular, automation",def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+three_odd_add_one/start,"a : Int
+ha : Odd a
+⊢ Even (3 * a + 1)",P3_all,"definition, modular, automation",def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+three_odd_add_one/definition/1,"a k : Int
+hk : a = 2 * k + 1
+⊢ Even (3 * a + 1)",P0_novice,—,def_witness,"Треба довести, що 3 * a + 1 парне, тобто знайти r, для якого 3 * a + 1 = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+three_odd_add_one/definition/1,"a k : Int
+hk : a = 2 * k + 1
+⊢ Even (3 * a + 1)",P0_novice,—,mod_witness,Остачі вже відомі. Візьми r = (3 * a + 1) / 2 — тоді залишиться лише перевірити рівність 3 * a + 1 = r + r.,"refine ⟨(3 * a + 1) / 2, ?_⟩",,
+three_odd_add_one/definition/1,"a k : Int
+hk : a = 2 * k + 1
+⊢ Even (3 * a + 1)",P0_novice,—,auto_close,"Цю ціль можна закрити одразу: візьми r = (3 * a + 1) / 2, а решту перевірить omega.","exact ⟨(3 * a + 1) / 2, by omega⟩",,
+three_odd_add_one/definition/1,"a k : Int
+hk : a = 2 * k + 1
+⊢ Even (3 * a + 1)",P1_definition,definition,def_witness,"Треба довести, що 3 * a + 1 парне, тобто знайти r, для якого 3 * a + 1 = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+three_odd_add_one/definition/1,"a k : Int
+hk : a = 2 * k + 1
+⊢ Even (3 * a + 1)",P1_definition,definition,mod_witness,Остачі вже відомі. Візьми r = (3 * a + 1) / 2 — тоді залишиться лише перевірити рівність 3 * a + 1 = r + r.,"refine ⟨(3 * a + 1) / 2, ?_⟩",,
+three_odd_add_one/definition/1,"a k : Int
+hk : a = 2 * k + 1
+⊢ Even (3 * a + 1)",P1_definition,definition,auto_close,"Цю ціль можна закрити одразу: візьми r = (3 * a + 1) / 2, а решту перевірить omega.","exact ⟨(3 * a + 1) / 2, by omega⟩",,
+three_odd_add_one/definition/1,"a k : Int
+hk : a = 2 * k + 1
+⊢ Even (3 * a + 1)",P2_def_mod,"definition, modular",def_witness,"Треба довести, що 3 * a + 1 парне, тобто знайти r, для якого 3 * a + 1 = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+three_odd_add_one/definition/1,"a k : Int
+hk : a = 2 * k + 1
+⊢ Even (3 * a + 1)",P2_def_mod,"definition, modular",mod_witness,Остачі вже відомі. Візьми r = (3 * a + 1) / 2 — тоді залишиться лише перевірити рівність 3 * a + 1 = r + r.,"refine ⟨(3 * a + 1) / 2, ?_⟩",,
+three_odd_add_one/definition/1,"a k : Int
+hk : a = 2 * k + 1
+⊢ Even (3 * a + 1)",P2_def_mod,"definition, modular",auto_close,"Цю ціль можна закрити одразу: візьми r = (3 * a + 1) / 2, а решту перевірить omega.","exact ⟨(3 * a + 1) / 2, by omega⟩",,
+three_odd_add_one/definition/1,"a k : Int
+hk : a = 2 * k + 1
+⊢ Even (3 * a + 1)",P3_all,"definition, modular, automation",def_witness,"Треба довести, що 3 * a + 1 парне, тобто знайти r, для якого 3 * a + 1 = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+three_odd_add_one/definition/1,"a k : Int
+hk : a = 2 * k + 1
+⊢ Even (3 * a + 1)",P3_all,"definition, modular, automation",mod_witness,Остачі вже відомі. Візьми r = (3 * a + 1) / 2 — тоді залишиться лише перевірити рівність 3 * a + 1 = r + r.,"refine ⟨(3 * a + 1) / 2, ?_⟩",,
+three_odd_add_one/definition/1,"a k : Int
+hk : a = 2 * k + 1
+⊢ Even (3 * a + 1)",P3_all,"definition, modular, automation",auto_close,"Цю ціль можна закрити одразу: візьми r = (3 * a + 1) / 2, а решту перевірить omega.","exact ⟨(3 * a + 1) / 2, by omega⟩",,
+three_odd_add_one/definition/2,"a k : Int
+hk : a = 2 * k + 1
+⊢ 3 * a + 1 = 3 * k + 2 + (3 * k + 2)",P0_novice,—,finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+three_odd_add_one/definition/2,"a k : Int
+hk : a = 2 * k + 1
+⊢ 3 * a + 1 = 3 * k + 2 + (3 * k + 2)",P1_definition,definition,finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+three_odd_add_one/definition/2,"a k : Int
+hk : a = 2 * k + 1
+⊢ 3 * a + 1 = 3 * k + 2 + (3 * k + 2)",P2_def_mod,"definition, modular",finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+three_odd_add_one/definition/2,"a k : Int
+hk : a = 2 * k + 1
+⊢ 3 * a + 1 = 3 * k + 2 + (3 * k + 2)",P3_all,"definition, modular, automation",finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+three_odd_add_one/modular/1,"a : Int
+ha : Odd a
+ha2 : a % 2 = 1
+⊢ Even (3 * a + 1)",P0_novice,—,def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+three_odd_add_one/modular/1,"a : Int
+ha : Odd a
+ha2 : a % 2 = 1
+⊢ Even (3 * a + 1)",P0_novice,—,auto_close,"Цю ціль можна закрити одразу: візьми r = (3 * a + 1) / 2, а решту перевірить omega.","exact ⟨(3 * a + 1) / 2, by omega⟩",,
+three_odd_add_one/modular/1,"a : Int
+ha : Odd a
+ha2 : a % 2 = 1
+⊢ Even (3 * a + 1)",P0_novice,—,def_witness,"Треба довести, що 3 * a + 1 парне, тобто знайти r, для якого 3 * a + 1 = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+three_odd_add_one/modular/1,"a : Int
+ha : Odd a
+ha2 : a % 2 = 1
+⊢ Even (3 * a + 1)",P0_novice,—,mod_witness,Остачі вже відомі. Візьми r = (3 * a + 1) / 2 — тоді залишиться лише перевірити рівність 3 * a + 1 = r + r.,"refine ⟨(3 * a + 1) / 2, ?_⟩",,
+three_odd_add_one/modular/1,"a : Int
+ha : Odd a
+ha2 : a % 2 = 1
+⊢ Even (3 * a + 1)",P0_novice,—,def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+three_odd_add_one/modular/1,"a : Int
+ha : Odd a
+ha2 : a % 2 = 1
+⊢ Even (3 * a + 1)",P1_definition,definition,def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+three_odd_add_one/modular/1,"a : Int
+ha : Odd a
+ha2 : a % 2 = 1
+⊢ Even (3 * a + 1)",P1_definition,definition,auto_close,"Цю ціль можна закрити одразу: візьми r = (3 * a + 1) / 2, а решту перевірить omega.","exact ⟨(3 * a + 1) / 2, by omega⟩",,
+three_odd_add_one/modular/1,"a : Int
+ha : Odd a
+ha2 : a % 2 = 1
+⊢ Even (3 * a + 1)",P1_definition,definition,def_witness,"Треба довести, що 3 * a + 1 парне, тобто знайти r, для якого 3 * a + 1 = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+three_odd_add_one/modular/1,"a : Int
+ha : Odd a
+ha2 : a % 2 = 1
+⊢ Even (3 * a + 1)",P1_definition,definition,mod_witness,Остачі вже відомі. Візьми r = (3 * a + 1) / 2 — тоді залишиться лише перевірити рівність 3 * a + 1 = r + r.,"refine ⟨(3 * a + 1) / 2, ?_⟩",,
+three_odd_add_one/modular/1,"a : Int
+ha : Odd a
+ha2 : a % 2 = 1
+⊢ Even (3 * a + 1)",P1_definition,definition,def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+three_odd_add_one/modular/1,"a : Int
+ha : Odd a
+ha2 : a % 2 = 1
+⊢ Even (3 * a + 1)",P2_def_mod,"definition, modular",def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+three_odd_add_one/modular/1,"a : Int
+ha : Odd a
+ha2 : a % 2 = 1
+⊢ Even (3 * a + 1)",P2_def_mod,"definition, modular",auto_close,"Цю ціль можна закрити одразу: візьми r = (3 * a + 1) / 2, а решту перевірить omega.","exact ⟨(3 * a + 1) / 2, by omega⟩",,
+three_odd_add_one/modular/1,"a : Int
+ha : Odd a
+ha2 : a % 2 = 1
+⊢ Even (3 * a + 1)",P2_def_mod,"definition, modular",def_witness,"Треба довести, що 3 * a + 1 парне, тобто знайти r, для якого 3 * a + 1 = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+three_odd_add_one/modular/1,"a : Int
+ha : Odd a
+ha2 : a % 2 = 1
+⊢ Even (3 * a + 1)",P2_def_mod,"definition, modular",mod_witness,Остачі вже відомі. Візьми r = (3 * a + 1) / 2 — тоді залишиться лише перевірити рівність 3 * a + 1 = r + r.,"refine ⟨(3 * a + 1) / 2, ?_⟩",,
+three_odd_add_one/modular/1,"a : Int
+ha : Odd a
+ha2 : a % 2 = 1
+⊢ Even (3 * a + 1)",P2_def_mod,"definition, modular",def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+three_odd_add_one/modular/1,"a : Int
+ha : Odd a
+ha2 : a % 2 = 1
+⊢ Even (3 * a + 1)",P3_all,"definition, modular, automation",def_unfold_ha,Що саме означає «a непарне»? Розкрий означення в умові ha.,unfold Hints.Odd at ha,,
+three_odd_add_one/modular/1,"a : Int
+ha : Odd a
+ha2 : a % 2 = 1
+⊢ Even (3 * a + 1)",P3_all,"definition, modular, automation",auto_close,"Цю ціль можна закрити одразу: візьми r = (3 * a + 1) / 2, а решту перевірить omega.","exact ⟨(3 * a + 1) / 2, by omega⟩",,
+three_odd_add_one/modular/1,"a : Int
+ha : Odd a
+ha2 : a % 2 = 1
+⊢ Even (3 * a + 1)",P3_all,"definition, modular, automation",def_witness,"Треба довести, що 3 * a + 1 парне, тобто знайти r, для якого 3 * a + 1 = r + r. Вирази r через уже введені змінні.","refine ⟨r, ?_⟩   -- замість r підстав свій вираз",,
+three_odd_add_one/modular/1,"a : Int
+ha : Odd a
+ha2 : a % 2 = 1
+⊢ Even (3 * a + 1)",P3_all,"definition, modular, automation",mod_witness,Остачі вже відомі. Візьми r = (3 * a + 1) / 2 — тоді залишиться лише перевірити рівність 3 * a + 1 = r + r.,"refine ⟨(3 * a + 1) / 2, ?_⟩",,
+three_odd_add_one/modular/1,"a : Int
+ha : Odd a
+ha2 : a % 2 = 1
+⊢ Even (3 * a + 1)",P3_all,"definition, modular, automation",def_obtain_ha,"Умова ha каже, що a = 2·k + 1 для деякого цілого k. Як дістати це k з умови?","obtain ⟨k, hk⟩ := ha",,
+three_odd_add_one/modular/2,"a : Int
+ha : Odd a
+ha2 : a % 2 = 1
+⊢ 3 * a + 1 = (3 * a + 1) / 2 + (3 * a + 1) / 2",P0_novice,—,finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+three_odd_add_one/modular/2,"a : Int
+ha : Odd a
+ha2 : a % 2 = 1
+⊢ 3 * a + 1 = (3 * a + 1) / 2 + (3 * a + 1) / 2",P1_definition,definition,finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+three_odd_add_one/modular/2,"a : Int
+ha : Odd a
+ha2 : a % 2 = 1
+⊢ 3 * a + 1 = (3 * a + 1) / 2 + (3 * a + 1) / 2",P2_def_mod,"definition, modular",finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,
+three_odd_add_one/modular/2,"a : Int
+ha : Odd a
+ha2 : a % 2 = 1
+⊢ 3 * a + 1 = (3 * a + 1) / 2 + (3 * a + 1) / 2",P3_all,"definition, modular, automation",finish_omega,Залишилась рівність або нерівність із цілими числами. Розкрий дужки й порівняй обидві частини — або доручи це тактиці omega.,omega,,

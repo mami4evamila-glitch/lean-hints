@@ -1,13 +1,347 @@
 {
-  "labels": "author",
-  "states": 33,
-  "profiles": 4,
-  "cases": 132,
-  "methods": {
+  "cases": {
+    "dev": {
+      "states": 33,
+      "cases": 132
+    },
+    "holdout": {
+      "states": 30,
+      "cases": 120
+    }
+  },
+  "A_objective": {
+    "dev": {
+      "personalized": {
+        "strategy_consistency": 1,
+        "ref_next_hit1": 1,
+        "ref_next_mrr": 1.0,
+        "giveaway_rate": 0.0
+      },
+      "fixed_P0_novice": {
+        "strategy_consistency": 1,
+        "ref_next_hit1": 1,
+        "ref_next_mrr": 1.0,
+        "giveaway_rate": 0.0
+      },
+      "fixed_P1_definition": {
+        "strategy_consistency": 1,
+        "ref_next_hit1": 1,
+        "ref_next_mrr": 1.0,
+        "giveaway_rate": 0.0
+      },
+      "fixed_P2_def_mod": {
+        "strategy_consistency": 1,
+        "ref_next_hit1": 1,
+        "ref_next_mrr": 1.0,
+        "giveaway_rate": 0.0
+      },
+      "fixed_P3_all": {
+        "strategy_consistency": 1,
+        "ref_next_hit1": 1,
+        "ref_next_mrr": 1.0,
+        "giveaway_rate": 0.152
+      },
+      "random": {
+        "strategy_consistency": 0.729,
+        "ref_next_hit1": 0.51,
+        "giveaway_rate": 0.128
+      }
+    },
+    "holdout": {
+      "personalized": {
+        "strategy_consistency": 1,
+        "ref_next_hit1": 1,
+        "ref_next_mrr": 1.0,
+        "giveaway_rate": 0.0
+      },
+      "fixed_P0_novice": {
+        "strategy_consistency": 1,
+        "ref_next_hit1": 1,
+        "ref_next_mrr": 1.0,
+        "giveaway_rate": 0.0
+      },
+      "fixed_P1_definition": {
+        "strategy_consistency": 1,
+        "ref_next_hit1": 1,
+        "ref_next_mrr": 1.0,
+        "giveaway_rate": 0.0
+      },
+      "fixed_P2_def_mod": {
+        "strategy_consistency": 1,
+        "ref_next_hit1": 1,
+        "ref_next_mrr": 1.0,
+        "giveaway_rate": 0.0
+      },
+      "fixed_P3_all": {
+        "strategy_consistency": 1,
+        "ref_next_hit1": 1,
+        "ref_next_mrr": 1.0,
+        "giveaway_rate": 0.133
+      },
+      "random": {
+        "strategy_consistency": 0.696,
+        "ref_next_hit1": 0.461,
+        "giveaway_rate": 0.121
+      }
+    }
+  },
+  "B_weights": {
+    "3-2-1": {
+      "strategy_consistency": 1,
+      "ref_next_hit1": 1,
+      "giveaway_rate": 0.0,
+      "author_p1": 1
+    },
+    "1-1-1": {
+      "strategy_consistency": 0.929,
+      "ref_next_hit1": 0.917,
+      "giveaway_rate": 0.0,
+      "author_p1": 0.929
+    },
+    "1-2-3": {
+      "strategy_consistency": 0.929,
+      "ref_next_hit1": 0.75,
+      "giveaway_rate": 0.0,
+      "author_p1": 0.929
+    },
+    "2-3-1": {
+      "strategy_consistency": 0.929,
+      "ref_next_hit1": 0.917,
+      "giveaway_rate": 0.0,
+      "author_p1": 0.929
+    },
+    "1-3-2": {
+      "strategy_consistency": 0.929,
+      "ref_next_hit1": 0.75,
+      "giveaway_rate": 0.0,
+      "author_p1": 0.929
+    },
+    "3-1-2": {
+      "strategy_consistency": 1,
+      "ref_next_hit1": 1,
+      "giveaway_rate": 0.0,
+      "author_p1": 1
+    },
+    "2-1-1": {
+      "strategy_consistency": 1,
+      "ref_next_hit1": 1,
+      "giveaway_rate": 0.0,
+      "author_p1": 1
+    },
+    "5-2-1": {
+      "strategy_consistency": 1,
+      "ref_next_hit1": 1,
+      "giveaway_rate": 0.0,
+      "author_p1": 1
+    },
+    "3-2-0": {
+      "strategy_consistency": 1,
+      "ref_next_hit1": 1,
+      "giveaway_rate": 0.0,
+      "author_p1": 1
+    },
+    "0-2-1": {
+      "strategy_consistency": 0.786,
+      "ref_next_hit1": 0.583,
+      "giveaway_rate": 0.0,
+      "author_p1": 0.786
+    },
+    "3-0-1": {
+      "strategy_consistency": 1,
+      "ref_next_hit1": 1,
+      "giveaway_rate": 0.0,
+      "author_p1": 1
+    },
+    "1-0-0": {
+      "strategy_consistency": 1,
+      "ref_next_hit1": 1,
+      "giveaway_rate": 0.0,
+      "author_p1": 1
+    },
+    "0-1-0": {
+      "strategy_consistency": 0.714,
+      "ref_next_hit1": 0.667,
+      "giveaway_rate": 0.0,
+      "author_p1": 0.714
+    },
+    "0-0-1": {
+      "strategy_consistency": 0.786,
+      "ref_next_hit1": 0.583,
+      "giveaway_rate": 0.0,
+      "author_p1": 0.786
+    }
+  },
+  "D_simulation": {
+    "cold_start": {
+      "P0_novice": {
+        "full": {
+          "turns": 16.94,
+          "unusable": 0.95,
+          "redundant": 3.04,
+          "giveaways": 0
+        },
+        "always_hint": {
+          "turns": 22.87,
+          "unusable": 19.22,
+          "redundant": 0,
+          "giveaways": 10.06
+        },
+        "always_question": {
+          "turns": 17.62,
+          "unusable": 0.89,
+          "redundant": 4.82,
+          "giveaways": 0
+        }
+      },
+      "P1_definition": {
+        "full": {
+          "turns": 10.45,
+          "unusable": 0.32,
+          "redundant": 3.06,
+          "giveaways": 0
+        },
+        "always_hint": {
+          "turns": 18.37,
+          "unusable": 14.57,
+          "redundant": 0,
+          "giveaways": 10.03
+        },
+        "always_question": {
+          "turns": 11.61,
+          "unusable": 0.28,
+          "redundant": 4.8,
+          "giveaways": 0
+        }
+      },
+      "P2_def_mod": {
+        "full": {
+          "turns": 7.08,
+          "unusable": 0,
+          "redundant": 3.08,
+          "giveaways": 0
+        },
+        "always_hint": {
+          "turns": 13.61,
+          "unusable": 9.69,
+          "redundant": 0,
+          "giveaways": 9.69
+        },
+        "always_question": {
+          "turns": 8.92,
+          "unusable": 0,
+          "redundant": 4.92,
+          "giveaways": 0
+        }
+      },
+      "P3_all": {
+        "full": {
+          "turns": 7.1,
+          "unusable": 0,
+          "redundant": 3.11,
+          "giveaways": 0
+        },
+        "always_hint": {
+          "turns": 4.01,
+          "unusable": 0,
+          "redundant": 0,
+          "giveaways": 0
+        },
+        "always_question": {
+          "turns": 8.89,
+          "unusable": 0,
+          "redundant": 4.89,
+          "giveaways": 0
+        }
+      }
+    },
+    "teacher_profile": {
+      "P0_novice": {
+        "full": {
+          "turns": 17.23,
+          "unusable": 0.99,
+          "redundant": 3.01,
+          "giveaways": 0
+        },
+        "always_hint": {
+          "turns": 22.75,
+          "unusable": 19.09,
+          "redundant": 0,
+          "giveaways": 9.96
+        },
+        "always_question": {
+          "turns": 17.85,
+          "unusable": 0.92,
+          "redundant": 4.79,
+          "giveaways": 0
+        }
+      },
+      "P1_definition": {
+        "full": {
+          "turns": 9.23,
+          "unusable": 0.32,
+          "redundant": 1.85,
+          "giveaways": 0
+        },
+        "always_hint": {
+          "turns": 17.93,
+          "unusable": 14.13,
+          "redundant": 0,
+          "giveaways": 9.69
+        },
+        "always_question": {
+          "turns": 11.8,
+          "unusable": 0.28,
+          "redundant": 4.95,
+          "giveaways": 0
+        }
+      },
+      "P2_def_mod": {
+        "full": {
+          "turns": 5.23,
+          "unusable": 0,
+          "redundant": 1.23,
+          "giveaways": 0
+        },
+        "always_hint": {
+          "turns": 13.43,
+          "unusable": 9.49,
+          "redundant": 0,
+          "giveaways": 9.49
+        },
+        "always_question": {
+          "turns": 8.86,
+          "unusable": 0,
+          "redundant": 4.86,
+          "giveaways": 0
+        }
+      },
+      "P3_all": {
+        "full": {
+          "turns": 4.0,
+          "unusable": 0,
+          "redundant": 0,
+          "giveaways": 0
+        },
+        "always_hint": {
+          "turns": 3.99,
+          "unusable": 0,
+          "redundant": 0,
+          "giveaways": 0
+        },
+        "always_question": {
+          "turns": 8.88,
+          "unusable": 0,
+          "redundant": 4.88,
+          "giveaways": 0
+        }
+      }
+    }
+  },
+  "E_author_labels": {
     "random": {
       "precision_at_1": 0.62,
       "hit_at_3": 0.885,
-      "mrr": 0.714
+      "mrr": 0.759
     },
     "kb_order": {
       "precision_at_1": 0.727,
@@ -15,14 +349,117 @@
       "mrr": 0.779
     },
     "no_profile": {
-      "precision_at_1": 0.841,
+      "precision_at_1": 0.886,
       "hit_at_3": 1.0,
-      "mrr": 0.92
+      "mrr": 0.943
     },
-    "full": {
+    "personalized": {
       "precision_at_1": 1.0,
       "hit_at_3": 1.0,
       "mrr": 1.0
+    },
+    "fixed_P0_novice": {
+      "precision_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "mrr": 1.0
+    },
+    "fixed_P1_definition": {
+      "precision_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "mrr": 1.0
+    },
+    "fixed_P2_def_mod": {
+      "precision_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "mrr": 1.0
+    },
+    "fixed_P3_all": {
+      "precision_at_1": 0.886,
+      "hit_at_3": 1.0,
+      "mrr": 0.943
     }
-  }
+  },
+  "A1_paths": {
+    "P0_novice": {
+      "solved": 9,
+      "tasks": 9,
+      "avg_steps": 6
+    },
+    "P1_definition": {
+      "solved": 9,
+      "tasks": 9,
+      "avg_steps": 6
+    },
+    "P2_def_mod": {
+      "solved": 9,
+      "tasks": 9,
+      "avg_steps": 6
+    },
+    "P3_all": {
+      "solved": 9,
+      "tasks": 9,
+      "avg_steps": 1
+    }
+  },
+  "A1_examples": {
+    "odd_add_odd": {
+      "P0_novice": [
+        "unfold Hints.Odd at ha",
+        "unfold Hints.Odd at hb",
+        "obtain ⟨k, hk⟩ := ha",
+        "obtain ⟨m, hm⟩ := hb",
+        "refine ⟨(a + b) / 2, ?_⟩",
+        "omega"
+      ],
+      "P1_definition": [
+        "unfold Hints.Odd at ha",
+        "unfold Hints.Odd at hb",
+        "obtain ⟨k, hk⟩ := ha",
+        "obtain ⟨m, hm⟩ := hb",
+        "refine ⟨(a + b) / 2, ?_⟩",
+        "omega"
+      ],
+      "P2_def_mod": [
+        "unfold Hints.Odd at ha",
+        "unfold Hints.Odd at hb",
+        "obtain ⟨k, hk⟩ := ha",
+        "obtain ⟨m, hm⟩ := hb",
+        "refine ⟨(a + b) / 2, ?_⟩",
+        "omega"
+      ],
+      "P3_all": [
+        "exact ⟨(a + b) / 2, by omega⟩"
+      ]
+    }
+  },
+  "A_tradeoff": {
+    "personalized": {
+      "giveaway_rate_novices": 0.0,
+      "avg_steps_expert": 1,
+      "avg_steps_novice": 6
+    },
+    "fixed_P0_novice": {
+      "giveaway_rate_novices": 0.0,
+      "avg_steps_expert": 6,
+      "avg_steps_novice": 6
+    },
+    "fixed_P1_definition": {
+      "giveaway_rate_novices": 0.0,
+      "avg_steps_expert": 6,
+      "avg_steps_novice": 6
+    },
+    "fixed_P2_def_mod": {
+      "giveaway_rate_novices": 0.0,
+      "avg_steps_expert": 6,
+      "avg_steps_novice": 6
+    },
+    "fixed_P3_all": {
+      "giveaway_rate_novices": 0.143,
+      "avg_steps_expert": 1,
+      "avg_steps_novice": 1
+    }
+  },
+  "D_episodes": 18,
+  "E_cases": 132,
+  "E_single_candidate_cases": 40
 }

@@ -121,8 +121,10 @@ async function loadStudents(keep) {
   $("student").innerHTML = list.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
   if (cur) $("student").value = cur;
   const me = list.find(s => s.id === sid());
-  $("profile").innerHTML = Object.entries(me.profile).map(([m, st]) =>
-    `<span class="chip ${st}" title="${STATE_UA[st]}">${esc(methods[m]?.title || m)}: ${STATE_UA[st]}</span>`).join("");
+  $("profile").innerHTML = Object.entries(me.profile).map(([m, st]) => {
+    const p = me.mastery && me.mastery[m] != null ? ` (${Math.round(me.mastery[m] * 100)}%)` : "";
+    return `<span class="chip ${st}" title="Ймовірність опанування методу (модель BKT)${p}">${esc(methods[m]?.title || m)}: ${STATE_UA[st]}${p}</span>`;
+  }).join("");
   loadJournal();
 }
 
@@ -198,6 +200,7 @@ async function recommend() {
 function renderDecision(r, box, lead) {
   const div = document.createElement("div");
   if (lead) div.innerHTML = `<p class="muted" style="margin:12px 0 6px">${esc(lead)}</p>`;
+  if (r.note) div.innerHTML += `<p class="note">${esc(r.note)}</p>`;
   if (r.type === "hint") {
     div.innerHTML += `<div class="hint">${esc(r.hint)}</div>
       <details><summary>Показати синтаксис Lean</summary><pre>${esc(r.tacticNote)}</pre></details>` + why(r);

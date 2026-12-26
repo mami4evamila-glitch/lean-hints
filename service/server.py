@@ -47,7 +47,22 @@ TASKS = {
     "three_odd_add_one": ("Число 3a + 1 парне для непарного a",
                           "Нехай a — непарне ціле число (умова ha). Доведіть, що 3a + 1 парне.",
                           "(a : Int) (ha : Odd a) : Even (3 * a + 1)"),
+    # Задачі нижче додано ПІСЛЯ розроблення алгоритму: вони не використовувалися під час його
+    # налаштування і в експерименті слугують незалежною (контрольною) вибіркою.
+    "three_a_add_b": ("Число 3a + b парне для непарних a і b",
+                      "Нехай a і b — непарні цілі числа (умови ha і hb). Доведіть, що 3a + b парне.",
+                      "(a b : Int) (ha : Odd a) (hb : Odd b) : Even (3 * a + b)"),
+    "even_sub_even": ("Різниця двох парних чисел парна",
+                      "Нехай a і b — парні цілі числа (умови ha і hb). Доведіть, що a − b парне.",
+                      "(a b : Int) (ha : Even a) (hb : Even b) : Even (a - b)"),
+    "odd_sub_even": ("Різниця непарного і парного числа непарна",
+                     "Нехай a непарне (умова ha), b парне (умова hb). Доведіть, що a − b непарне.",
+                     "(a b : Int) (ha : Odd a) (hb : Even b) : Odd (a - b)"),
+    "odd_add_odd_add_odd": ("Сума трьох непарних чисел непарна",
+                            "Нехай a, b і c — непарні цілі числа (умови ha, hb, hc). Доведіть, що a + b + c непарне.",
+                            "(a b c : Int) (ha : Odd a) (hb : Odd b) (hc : Odd c) : Odd (a + b + c)"),
 }
+HOLDOUT_TASKS = ["three_a_add_b", "even_sub_even", "odd_sub_even", "odd_add_odd_add_odd"]
 DEFAULT_TASK = "odd_add_odd"
 
 
@@ -186,6 +201,12 @@ def init_db():
         cols = [r[1] for r in con.execute("PRAGMA table_info(journal)")]
         if "task_id" not in cols:
             con.execute("ALTER TABLE journal ADD COLUMN task_id TEXT")
+        mcols = [r[1] for r in con.execute("PRAGMA table_info(method_state)")]
+        if "p" not in mcols:  # міграція: ймовірність опанування методу (BKT)
+            con.execute("ALTER TABLE method_state ADD COLUMN p REAL")
+            con.execute("UPDATE method_state SET p = CASE state WHEN 'mastered' THEN ? "
+                        "WHEN 'not_mastered' THEN ? ELSE ? END",
+                        (BKT["p_init_mastered"], BKT["p_init_not_mastered"], BKT["p_init_unknown"]))
         for sid in DEMO_STUDENTS:
             if not con.execute("SELECT 1 FROM student WHERE id = ?", (sid,)).fetchone():
                 reset_student(con, sid)
@@ -203,10 +224,44 @@ def reset_student(con, sid, mode="initial"):
     con.execute("INSERT OR REPLACE INTO student VALUES (?, ?)", (sid, name))
     con.execute("DELETE FROM method_state WHERE student_id = ?", (sid,))
     for m in METHODS:
-        con.execute("INSERT INTO method_state VALUES (?, ?, ?, ?)",
-                    (sid, m, states.get(m, "unknown"), now()))
+        p0 = BKT["p_init_mastered"] if states.get(m) == "mastered" else BKT["p_init_unknown"]
+        set_p(con, sid, m, p0)
     con.execute("DELETE FROM journal WHERE student_id = ?", (sid,))
     con.commit()
+
+
+# ---------- модель знань студента (Bayesian Knowledge Tracing, Corbett & Anderson) ----------
+# Для кожного методу зберігається ймовірність опанування p = P(L). Дискретний стан, який бачить
+# студент і який використовує правило вибору форми допомоги, — це поріг від p.
+BKT = {
+    "p_init_unknown": 0.30,       # початкова ймовірність для невідомого методу
+    "p_init_mastered": 0.95,      # метод, опанований за програмою курсу (задає викладач)
+    "p_init_not_mastered": 0.10,
+    "learn": 0.10,                # P(T): імовірність навчитися після спроби
+    "learn_material": 0.40,       # P(T) після прочитання міні-уроку
+    "answer": {"guess": 0.20, "slip": 0.10},   # контрольне питання: можна вгадати або помилитися
+    "apply": {"guess": 0.40, "slip": 0.10},    # успішне доведення могло бути з підказками — guess вищий
+    "mastered_at": 0.60,          # p ≥ 0.60 → «опановано»
+    "not_mastered_at": 0.20,      # p ≤ 0.20 → «не опановано», інакше «невідомо»
+}
+
+
+def state_of(p):
+    if p >= BKT["mastered_at"]:
+        return "mastered"
+    if p <= BKT["not_mastered_at"]:
+        return "not_mastered"
+    return "unknown"
+
+
+def bkt_update(p, correct, kind):
+    """Байєсове оновлення за спостереженням (правильно / неправильно) і перехід навчання."""
+    g, sl = BKT[kind]["guess"], BKT[kind]["slip"]
+    if correct:
+        post = p * (1 - sl) / (p * (1 - sl) + (1 - p) * g)
+    else:
+        post = p * sl / (p * sl + (1 - p) * (1 - g))
+    return post + (1 - post) * BKT["learn"]
 
 
 def profile(con, sid):
@@ -214,8 +269,19 @@ def profile(con, sid):
     return {r["method"]: r["state"] for r in rows}
 
 
-def set_state(con, sid, method, state):
-    con.execute("INSERT OR REPLACE INTO method_state VALUES (?, ?, ?, ?)", (sid, method, state, now()))
+def mastery(con, sid):
+    rows = con.execute("SELECT method, p FROM method_state WHERE student_id = ?", (sid,)).fetchall()
+    return {r["method"]: round(r["p"], 3) for r in rows}
+
+
+def set_p(con, sid, method, p):
+    con.execute("INSERT OR REPLACE INTO method_state (student_id, method, state, updated_at, p) VALUES (?, ?, ?, ?, ?)",
+                (sid, method, state_of(p), now(), p))
+
+
+def get_p(con, sid, method):
+    r = con.execute("SELECT p FROM method_state WHERE student_id = ? AND method = ?", (sid, method)).fetchone()
+    return r["p"] if r and r["p"] is not None else BKT["p_init_unknown"]
 
 
 def log(con, sid, task_id, event, details):
@@ -300,7 +366,11 @@ def decide(con, sid, task_id, rec, prof):
     method = best["method"]
     mstate = prof.get(method, "unknown")
     base = {"strategy": rec["strategy"], "goal": rec["goal"], "candidates": cands, "method": method,
-            "methodTitle": METHODS[method]["title"], "methodState": mstate}
+            "methodTitle": METHODS[method]["title"], "methodState": mstate,
+            "status": rec.get("status", "solvable")}
+    if rec.get("status") == "unknown":
+        base["note"] = ("Автоматично не вдалося встановити, чи можна довести цю ціль: omega не є повною "
+                        "процедурою. Підказка нижче — з бази знань, але перевір свої попередні кроки.")
     log(con, sid, task_id, "recommend", {"best": best["id"], "method": method, "methodState": mstate,
                                          "strategy": rec["strategy"]})
     if mstate == "mastered":
@@ -341,19 +411,16 @@ def recommend(con, sid, task_id, body):
         log(con, sid, task_id, "dead_end", {"line": bad, "text": lines[bad - 1] if bad >= 1 else ""})
         res = {"type": "deadend", "line": bad, "lineText": lines[bad - 1] if bad >= 1 else "",
                "goal": rec["goal"],
-               "message": f"Ціль у такому вигляді довести неможливо. Доведення зайшло в глухий кут на рядку {bad}: "
-                          f"цей крок треба змінити."}
+               "message": f"Lean довів, що ціль у такому вигляді довести неможливо. Доведення зайшло в глухий кут "
+                          f"на рядку {bad}: цей крок треба змінити."}
         if good:
             res["next"] = decide(con, sid, task_id, good, prof)
         return res
     return decide(con, sid, task_id, rec, prof)
 
 
-MASTERY_EVIDENCE = 2  # скільки успішних доведень з методом робить його «опанованим»
-
-
 def methods_used(lines):
-    """Які методи студент застосував у доведенні (за текстом кроків)."""
+    """Які методи студент застосував у доведенні (за кроками доведення)."""
     text = "\n".join(lines)
     used = set()
     if re.search(r"\b(obtain|rcases|unfold)\b|refine\s*⟨", text) and "% 2" not in text:
@@ -366,20 +433,25 @@ def methods_used(lines):
 
 
 def update_profile_from_journal(con, sid, task_id, lines):
-    """Уточнення профілю за журналом: метод зі станом «невідомо», застосований щонайменше
-    в MASTERY_EVIDENCE успішних доведеннях різних задач, стає «опанованим»."""
+    """Уточнення профілю за розв'язаними задачами (BKT). Кожна задача враховується для методу
+    лише один раз, щоб повторне розв'язання тієї самої задачі не «накручувало» опанування."""
     used = methods_used(lines)
+    prev = {m for r in con.execute("SELECT details FROM journal WHERE student_id = ? AND task_id = ? "
+                                   "AND event = 'solved'", (sid, task_id)).fetchall()
+            for m in json.loads(r["details"] or "{}").get("methods", [])}
     log(con, sid, task_id, "solved", {"methods": used})
-    prof = profile(con, sid)
     promoted = []
     for m in used:
-        if prof.get(m) != "unknown":
+        if m in prev:
             continue
-        rows = con.execute("SELECT DISTINCT task_id FROM journal WHERE student_id = ? AND event = 'solved' "
-                           "AND details LIKE ?", (sid, f'%"{m}"%')).fetchall()
-        if len(rows) >= MASTERY_EVIDENCE:
-            set_state(con, sid, m, "mastered")
-            log(con, sid, task_id, "profile_update", {"method": m, "state": "mastered", "evidence": len(rows)})
+        p_old = get_p(con, sid, m)
+        p_new = bkt_update(p_old, True, "apply")
+        set_p(con, sid, m, p_new)
+        if state_of(p_old) != "mastered" and state_of(p_new) == "mastered":
+            n = con.execute("SELECT COUNT(DISTINCT task_id) FROM journal WHERE student_id = ? AND event = 'solved' "
+                            "AND details LIKE ?", (sid, f'%"{m}"%')).fetchone()[0]
+            log(con, sid, task_id, "profile_update", {"method": m, "state": "mastered", "evidence": n,
+                                                      "p": round(p_new, 3)})
             promoted.append(m)
     return promoted
 
@@ -391,15 +463,114 @@ def normalise(ans):
     return s.rstrip(".!")
 
 
+class NotLinear(Exception):
+    pass
+
+
+def parse_linear(src):
+    """Розбір лінійного виразу (2k+1, k+k+1, 2*(k)+1, 1+2k, -1+2m ...) у словник
+    {змінна: коефіцієнт, "": вільний член}. Добуток двох змінних — не лінійний вираз."""
+    toks = re.findall(r"\d+|[a-zа-яіїєґ][a-zа-яіїєґ0-9_]*|[-+*()]", src)
+    if "".join(toks) != src:
+        raise NotLinear(src)
+    pos = [0]
+
+    def peek():
+        return toks[pos[0]] if pos[0] < len(toks) else None
+
+    def take():
+        pos[0] += 1
+        return toks[pos[0] - 1]
+
+    def add(a, b, sign=1):
+        r = dict(a)
+        for k, v in b.items():
+            r[k] = r.get(k, 0) + sign * v
+        return r
+
+    def mul(a, b):
+        va = [k for k, v in a.items() if k and v]
+        vb = [k for k, v in b.items() if k and v]
+        if va and vb:
+            raise NotLinear(src)
+        c, other = (a.get("", 0), b) if not va else (b.get("", 0), a)
+        return {k: c * v for k, v in other.items()}
+
+    def atom():
+        t = peek()
+        if t is None:
+            raise NotLinear(src)
+        if t == "(":
+            take(); r = expr()
+            if take() != ")":
+                raise NotLinear(src)
+            return r
+        if t == "-":
+            take(); return mul({"": -1}, atom())
+        if t == "+":
+            take(); return atom()
+        take()
+        return {"": int(t)} if t.isdigit() else {t: 1}
+
+    def term():
+        r = atom()
+        while peek() is not None and (peek() == "*" or peek() == "(" or re.match(r"[a-zа-яіїєґ\d]", peek())):
+            if peek() == "*":
+                take()
+            r = mul(r, atom())  # 2k — неявне множення
+        return r
+
+    def expr():
+        r = term()
+        while peek() in ("+", "-"):
+            sign = 1 if take() == "+" else -1
+            r = add(r, term(), sign)
+        return r
+
+    res = expr()
+    if pos[0] != len(toks):
+        raise NotLinear(src)
+    return {k: v for k, v in res.items() if v or k == ""}
+
+
+def check_odd_definition(text):
+    """Правильна відповідь — будь-який запис n = 2·v + c з непарним c і змінною v ≠ n
+    (2k+1, 2k-1, k+k+1, 1+2k ...). Перевіряється зміст виразу, а не його написання."""
+    s = normalise(text)
+    if "=" in s:
+        lhs, _, rhs = s.partition("=")
+        if lhs != "n" or "=" in rhs:
+            return False
+    else:
+        rhs = s
+    try:
+        lin = parse_linear(rhs)
+    except (NotLinear, ValueError, IndexError):
+        return False
+    vars_ = [k for k in lin if k]
+    if len(vars_) != 1 or vars_[0] == "n":
+        return False
+    return abs(lin[vars_[0]]) == 2 and lin.get("", 0) % 2 == 1
+
+
+def is_correct(method, text):
+    if method == "definition":
+        return check_odd_definition(text)
+    return re.match(METHODS[method]["answerPattern"], normalise(text)) is not None
+
+
 def answer(con, sid, task_id, method, text):
-    ok = re.match(METHODS[method]["answerPattern"], normalise(text)) is not None
-    set_state(con, sid, method, "mastered" if ok else "not_mastered")
-    log(con, sid, task_id, "answer", {"method": method, "answer": text, "correct": ok})
+    ok = is_correct(method, text)
+    p_old = get_p(con, sid, method)
+    p_new = bkt_update(p_old, ok, "answer")
+    set_p(con, sid, method, p_new)
+    log(con, sid, task_id, "answer", {"method": method, "answer": text, "correct": ok,
+                                      "p": round(p_new, 3)})
     if ok:
-        return {"correct": True, "message": "Правильно! Тепер підказка до наступного кроку."}
+        return {"correct": True, "message": "Правильно! Тепер підказка до наступного кроку.", "p": round(p_new, 3)}
     return {"correct": False, "expected": METHODS[method]["answerExample"],
             "message": "Поки що не так. Ось короткий матеріал за цим методом.",
-            "material": METHODS[method]["material"]}
+            "material": METHODS[method]["material"], "p": round(p_new, 3)}
 
 
 # ---------- HTTP ----------
@@ -434,8 +605,8 @@ class Handler(BaseHTTPRequestHandler):
                                             for k, v in TASKS.items()])
                 if path == "/api/students":
                     rows = con.execute("SELECT id, name FROM student ORDER BY id").fetchall()
-                    return self._send(200, [{"id": r["id"], "name": r["name"], "profile": profile(con, r["id"])}
-                                            for r in rows])
+                    return self._send(200, [{"id": r["id"], "name": r["name"], "profile": profile(con, r["id"]),
+                                             "mastery": mastery(con, r["id"])} for r in rows])
                 if path == "/api/methods":
                     return self._send(200, {m: {"title": v["title"]} for m, v in METHODS.items()})
                 if path.startswith("/api/journal/"):
@@ -493,7 +664,8 @@ class Handler(BaseHTTPRequestHandler):
                     method = req.get("method")
                     if method not in METHODS:
                         raise BadRequest("Невідомий метод")
-                    set_state(con, sid, method, "unknown")
+                    p_old = get_p(con, sid, method)
+                    set_p(con, sid, method, p_old + (1 - p_old) * BKT["learn_material"])
                     log(con, sid, task_id, "material_read", {"method": method})
                     return self._send(200, {"ok": True})
                 if self.path == "/api/reset":

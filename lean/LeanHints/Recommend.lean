@@ -8,7 +8,7 @@ import LeanHints.Moves
 
 1. читає поточний стан доведення (контекст);
 2. визначає стратегію студента за вже зробленими кроками;
-3. перевіряє, чи ціль ще можна довести (інакше — «глухий кут»: попередній крок був хибним);
+3. перевіряє, чи ціль ще можна довести (три результати: досяжна, спростована — сертифікований глухий кут, не встановлено);
 4. породжує кроки з бази знань (`generateMoves`), пробує кожен і відкидає ті, які Lean
    не приймає або які нічого не змінюють (фільтрація);
 5. ранжує решту за трьома критеріями: відповідність стратегії, вивченість методу,
@@ -39,14 +39,28 @@ structure Candidate where
 def goalText (g : MVarId) : MetaM String := do
   return toString (← ppGoal g)
 
-def containsStr (s sub : String) : Bool :=
-  (s.splitOn sub).length > 1
-
-/-- Стратегія студента за гіпотезами в поточній цілі. -/
-def detectStrategy (txt : String) : String :=
-  if containsStr txt "% 2" then "modular"
-  else if containsStr txt "2 * " then "definition"
-  else "none"
+/-- Стратегія студента за структурою умов у контексті цілі (а не за текстом):
+* є рівність `x % 2 = c` — стратегія «через остачі»;
+* є рівність `x = e`, де `x` — змінна, а `e` містить іншу змінну (свідка), наприклад
+  `a = 2 * k + 1` або `a = k + k`, або розкрита умова вигляду `∃ …` — стратегія «через означення»;
+* інакше стратегію ще не обрано. -/
+def detectStrategy (g : MVarId) : MetaM String := g.withContext do
+  let mut modular := false
+  let mut definition := false
+  for d in (← getLCtx) do
+    if d.isImplementationDetail then continue
+    let t := (← instantiateMVars d.type).cleanupAnnotations
+    if t.isAppOfArity ``Eq 3 then
+      let lhs := t.getArg! 1
+      let rhs := t.getArg! 2
+      if lhs.isAppOfArity ``HMod.hMod 6 && isNumLit 2 (lhs.getArg! 5) then
+        modular := true
+      else if lhs.isFVar && rhs.hasFVar &&
+              (rhs.find? (fun x => x.isFVar && x != lhs)).isSome then
+        definition := true
+    else if t.isAppOfArity ``Exists 2 then
+      definition := true
+  return if modular then "modular" else if definition then "definition" else "none"
 
 /-- Бали відповідності стратегії (0–10). -/
 def strategyPoints (current moveStrategy : String) : Nat :=
@@ -67,26 +81,37 @@ elab "recommend" prof:(ppSpace str)? : tactic => do
     return
   let mainGoal ← goalText goals.head!
   let before ← goals.mapM fun g => goalText g
-  let strategy := detectStrategy mainGoal
+  let strategy ← detectStrategy goals.head!
   let saved ← saveState
   let errsBefore ← errorCount
-  let (moves, solver) ← generateMoves goals.head!
-  -- Перевірка «глухого кута»: чи можна ще довести головну ціль?
-  let solvable ← match Parser.runParserCategory (← getEnv) `tactic ("(" ++ solver ++ ")") with
-    | .error _ => pure true
-    | .ok sstx => do
+  let (moves, solver, refuter) ← generateMoves goals.head!
+  -- Перевірка досяжності цілі. Три можливі результати:
+  --   «solvable»  — розв'язувач закрив ціль (ціль досяжна);
+  --   «refuted»   — Lean ДОВІВ заперечення цілі (сертифікований глухий кут);
+  --   «unknown»   — автоматика не встановила ні того, ні іншого (omega не є повною процедурою).
+  let runOn (goal : MVarId) (tac : String) : TacticM Bool := do
+    match Parser.runParserCategory (← getEnv) `tactic ("(" ++ tac ++ ")") with
+    | .error _ => pure false
+    | .ok stx =>
       let ok ← try
-          withoutRecover <| evalTactic sstx
-          pure ((← errorCount) == errsBefore)
+          setGoals [goal]
+          withoutRecover <| evalTactic stx
+          pure ((← getGoals).isEmpty && (← errorCount) == errsBefore)
         catch _ => pure false
       saved.restore
       pure ok
-  if !solvable then
-    let out := Json.mkObj [("done", toJson false), ("deadEnd", toJson true),
+  let solvable ← runOn goals.head! solver
+  let status ← if solvable then pure "solvable" else do
+    let gt ← goals.head!.withContext do instantiateMVars (← goals.head!.getType)
+    let ng ← goals.head!.withContext do mkFreshExprMVar (mkNot gt)
+    let refuted ← runOn ng.mvarId! refuter
+    pure (if refuted then "refuted" else "unknown")
+  if status == "refuted" then
+    let out := Json.mkObj [("done", toJson false), ("deadEnd", toJson true), ("status", toJson status),
       ("strategy", toJson strategy), ("known", toJson known), ("goal", toJson mainGoal),
       ("goalsCount", toJson goals.length), ("candidates", Json.arr #[])]
     logInfo m!"RECOMMEND_JSON:{out.compress}"
-    logInfo m!"Глухий кут: цю ціль довести неможливо. Схоже, один із попередніх кроків був хибним."
+    logInfo m!"Глухий кут: Lean довів, що цю ціль довести неможливо. Схоже, один із попередніх кроків був хибним."
     return
   let mut cands : Array Candidate := #[]
   let mut idx := 0
@@ -118,21 +143,29 @@ elab "recommend" prof:(ppSpace str)? : tactic => do
                    + wKnown * knownPts + wProgress * progress
         cands := cands.push { move := m, score, closes,
                               goalAfter := afterTxt.headD "", order := idx }
-  let sorted := cands.qsort (fun a b => a.score > b.score || (a.score == b.score && a.order < b.order))
+  -- Нічиї розв'язуються явним критерієм елементарності кроку, а потім порядком у базі знань.
+  let sorted := cands.qsort (fun a b => a.score > b.score ||
+    (a.score == b.score && (a.move.level < b.move.level ||
+      (a.move.level == b.move.level && a.order < b.order))))
   let candJson := sorted.toList.map fun c => Json.mkObj [
     ("id", toJson c.move.id), ("method", toJson c.move.method),
     ("strategy", toJson c.move.strategy), ("tactic", toJson c.move.tactic),
     ("hint", toJson c.move.hint), ("tacticNote", toJson c.move.tacticNote),
     ("score", toJson c.score), ("closes", toJson c.closes), ("order", toJson c.order),
+    ("level", toJson c.move.level),
     ("goalAfter", toJson c.goalAfter)]
   let out := Json.mkObj [
-    ("done", toJson false), ("deadEnd", toJson false), ("goalsCount", toJson goals.length),
+    ("done", toJson false), ("deadEnd", toJson false), ("status", toJson status),
+    ("goalsCount", toJson goals.length),
     ("strategy", toJson strategy),
     ("known", toJson known), ("goal", toJson mainGoal),
     ("candidates", Json.arr candJson.toArray)]
   logInfo m!"RECOMMEND_JSON:{out.compress}"
   match sorted[0]? with
-  | some best => logInfo m!"Підказка: {best.move.hint}\n(синтаксис Lean: {best.move.tacticNote})"
+  | some best =>
+    if status == "unknown" then
+      logInfo m!"Увага: автоматично не вдалося встановити, чи можна довести цю ціль."
+    logInfo m!"Підказка: {best.move.hint}\n(синтаксис Lean: {best.move.tacticNote})"
   | none => logInfo m!"Не знайдено допустимого кроку з бази знань."
 
 end Hints
