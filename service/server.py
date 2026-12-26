@@ -191,13 +191,22 @@ def init_db():
                 reset_student(con, sid)
 
 
-def reset_student(con, sid):
+def reset_student(con, sid, mode="initial"):
+    """Скидання профілю.
+    mode="initial" — повернути початковий профіль демо-студента (так його задав викладач:
+                     у «Досвідченого» методи лишаються опанованими — це не помилка, а його вихідний стан);
+    mode="empty"   — очистити повністю: усі методи «невідомо», як у нового студента.
+    В обох випадках журнал дій студента очищається, тож профіль не «відновиться» з журналу."""
     name, states = DEMO_STUDENTS[sid]
+    if mode == "empty":
+        states = {}
     con.execute("INSERT OR REPLACE INTO student VALUES (?, ?)", (sid, name))
+    con.execute("DELETE FROM method_state WHERE student_id = ?", (sid,))
     for m in METHODS:
-        con.execute("INSERT OR REPLACE INTO method_state VALUES (?, ?, ?, ?)",
+        con.execute("INSERT INTO method_state VALUES (?, ?, ?, ?)",
                     (sid, m, states.get(m, "unknown"), now()))
     con.execute("DELETE FROM journal WHERE student_id = ?", (sid,))
+    con.commit()
 
 
 def profile(con, sid):
@@ -404,6 +413,7 @@ class Handler(BaseHTTPRequestHandler):
         body = payload if isinstance(payload, bytes) else json.dumps(payload, ensure_ascii=False).encode()
         self.send_response(code)
         self.send_header("Content-Type", ctype)
+        self.send_header("Cache-Control", "no-store")  # профіль змінюється — браузер не повинен показувати старий
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
         self.send_header("Content-Length", str(len(body)))
@@ -487,8 +497,11 @@ class Handler(BaseHTTPRequestHandler):
                     log(con, sid, task_id, "material_read", {"method": method})
                     return self._send(200, {"ok": True})
                 if self.path == "/api/reset":
-                    reset_student(con, sid)
-                    return self._send(200, {"ok": True})
+                    mode = req.get("mode", "initial")
+                    if mode not in ("initial", "empty"):
+                        raise BadRequest("Невідомий режим скидання")
+                    reset_student(con, sid, mode)
+                    return self._send(200, {"ok": True, "mode": mode, "profile": profile(con, sid)})
             self._send(404, {"error": "not found"})
         except BadRequest as e:
             self._send(400, {"error": str(e)})

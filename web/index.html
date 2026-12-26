@@ -52,7 +52,8 @@
     <select id="student"></select>
   </label>
   <span id="profile"></span>
-  <button id="reset" title="Повернути профіль студента до початкового">Скинути профіль</button>
+  <button id="reset" title="Повернути початковий профіль цього студента (як задав викладач) і очистити журнал">Скинути профіль</button>
+  <button id="clear" title="Усі методи стануть «невідомо», як у нового студента; журнал очиститься">Очистити повністю</button>
 </header>
 
 <main>
@@ -102,8 +103,8 @@ const tid = () => $("task").value;
 let tasks = [];
 
 async function api(path, body) {
-  const res = await fetch(API + path, body === undefined ? {} :
-    { method: "POST", headers: { "Content-Type": "application/json" },
+  const res = await fetch(API + path, body === undefined ? { cache: "no-store" } :
+    { method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ taskId: tid(), ...body }) });
   return res.json();
 }
@@ -258,7 +259,19 @@ $("task").onchange = showTask;
 $("student").onchange = () => busy(async () => {
   await loadStudents(); $("advice").textContent = "Застряг(ла)? Натисни «Підказка».";
 });
-$("reset").onclick = () => busy(async () => { await api("/api/reset", { studentId: sid() }); await loadStudents(); });
+async function resetProfile(mode) {
+  const r = await api("/api/reset", { studentId: sid(), mode });
+  await loadStudents();
+  const name = $("student").selectedOptions[0]?.textContent || "";
+  const green = Object.entries(r.profile || {}).filter(([, st]) => st === "mastered").map(([m]) => methods[m]?.title || m);
+  $("advice").innerHTML = mode === "empty"
+    ? `<p class="note">Профіль «${esc(name)}» очищено: усі методи — «невідомо», журнал порожній.</p>`
+    : `<p class="note">Профіль «${esc(name)}» повернуто до початкового, журнал очищено.`
+      + (green.length ? ` Опановано з самого початку (так задано для цього студента): ${esc(green.join(", "))}. `
+                        + `Щоб прибрати й ці позначки, натисни «Очистити повністю».` : "") + `</p>`;
+}
+$("reset").onclick = () => busy(() => resetProfile("initial"));
+$("clear").onclick = () => busy(() => resetProfile("empty"));
 
 busy(async () => {
   methods = await api("/api/methods");
